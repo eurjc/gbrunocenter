@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giordano Bruno Center for Strategic Studies</title>
+  <title>Giordano Bruno Center — Dunkirk (K.001 Teaser)</title>
   <style>
     :root {
       --bg: #0f1115;
@@ -18,116 +18,150 @@
       background: var(--bg);
       color: var(--ink);
       font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.65;
-      padding: 3rem 1.5rem 5rem;
+      line-height: 1.7;
+      padding: 2.5rem 1.25rem 4rem;
     }
     .wrap { max-width: 780px; margin: 0 auto; }
     .mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 0.78rem;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       color: var(--muted);
     }
     header {
       border-bottom: 1px solid var(--line);
-      padding-bottom: 2rem;
-      margin-bottom: 3rem;
+      padding-bottom: 1.8rem;
+      margin-bottom: 2.2rem;
     }
     header h1 {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 400;
       margin: 0.6rem 0 0.8rem;
-      letter-spacing: -0.01em;
+      line-height: 1.25;
     }
     .meta-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 1.2rem;
+      gap: 1rem;
       margin-top: 1rem;
     }
-    .meta-row a { color: var(--muted); text-decoration: none; }
-    .meta-row a:hover { color: var(--accent); }
-    .section-label {
-      text-transform: uppercase;
-      margin-bottom: 1.2rem;
-      color: var(--accent);
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 2rem;
-    }
-    .card h2 {
-      font-size: 1.35rem;
-      font-weight: 400;
-      margin: 0.6rem 0 0.9rem;
-      line-height: 1.35;
-    }
-    .card p {
-      color: #c9cfd9;
-      font-size: 0.98rem;
-      margin-bottom: 1.5rem;
-    }
-    .actions {
+    .meta-row a { color: var(--accent); text-decoration: none; }
+    .meta-row a:hover { text-decoration: underline; }
+    .toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.9rem;
-      align-items: center;
+      gap: 0.8rem;
+      margin-top: 1.4rem;
     }
     .btn {
+      cursor: pointer;
       display: inline-block;
-      padding: 0.7rem 1.25rem;
+      padding: 0.65rem 1.15rem;
       border: 1px solid var(--accent);
-      color: var(--bg);
       background: var(--accent);
+      color: var(--bg);
       text-decoration: none;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.05em;
     }
-    .btn:hover { opacity: 0.9; }
     .btn-ghost {
       background: transparent;
       color: var(--ink);
       border-color: var(--line);
     }
-    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-    footer {
-      margin-top: 4rem;
-      padding-top: 1.5rem;
+    .paper {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 2.2rem 2rem;
+    }
+    .abstract {
       border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 1.2rem 0;
+      margin: 1.5rem 0 2rem;
+      font-size: 0.95rem;
+      color: #d5dae3;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--accent);
+      margin: 2rem 0 0.8rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.35rem;
+    }
+    h3 {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 1.4rem 0 0.5rem;
+      color: var(--ink);
+    }
+    p { margin-bottom: 0.95rem; color: #d5dae3; }
+    ol { margin: 0.6rem 0 1.2rem 1.4rem; color: #d5dae3; }
+    li { margin-bottom: 0.6rem; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+    }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .paper { background: #fff; border: none; padding: 0; }
+      .toolbar { display: none; }
+      h2 { color: #111; border-color: #ccc; }
+      p, li, .abstract { color: #111; }
+      .meta-row a { color: #111; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div class="mono">NEW YORK, NY &middot; INDEPENDENT RESEARCH</div>
-      <h1>Giordano Bruno Center for Strategic Studies</h1>
-      <p style="color: var(--muted); max-width: 620px;">
-        Investigación independiente en estética cuantitativa, análisis del discurso, filología crítica y ciencia de datos.
-      </p>
+      <div class="mono">K.001 &middot; SERIE DE ESTÉTICA CUANTITATIVA &middot; NEW YORK, NY</div>
+      <h1>Análisis cuantitativo para una estética sonora: física acústica y arquitectura de la tensión en <em>Dunkirk</em> (2017)</h1>
+      <div class="mono">JUAN CARLOS EUREA QUEVEDO &mdash; GIORDANO BRUNO CENTER FOR STRATEGIC STUDIES</div>
       <div class="meta-row mono">
-        <span>DIRECTOR: JUAN CARLOS EUREA QUEVEDO</span>
         <a href="https://orcid.org/0000-0003-2989-0492" target="_blank" rel="noopener">ORCID: 0000-0003-2989-0492</a>
         <a href="mailto:eurea.founder@gbrunocenter.org">eurea.founder@gbrunocenter.org</a>
+        <a href="https://gbrunocenter.org">gbrunocenter.org</a>
+      </div>
+      <div class="toolbar">
+        <button class="btn" onclick="window.print()">GUARDAR / IMPRIMIR PDF</button>
+        <a class="btn btn-ghost" href="mailto:eurea.founder@gbrunocenter.org?subject=Consulta%20Paper%20K.001%20Dunkirk">CONTACTO INSTITUCIONAL</a>
       </div>
     </header>
 
-    <main>
-      <div class="mono section-label">CATÁLOGO DE INVESTIGACIÓN &mdash; SERIE ESTÉTICA CUANTITATIVA</div>
+    <main class="paper">
+      <div class="abstract">
+        <p><strong>Resumen.</strong> La crítica cinematográfica convencional suele abordar el diseño sonoro mediante categorías impresionistas —como «atmósfera», «inmersión» o «peso dramático»— que impiden verificar cómo opera el sonido sobre el espectador. Este trabajo propone desplazar el análisis estético hacia la física acústica y la psicoacústica cuantitativa, tomando como caso de estudio <em>Dunkirk</em> (2017), dirigida por Christopher Nolan. Debido a su escasez deliberada de diálogos y a su dependencia estructural de la presión sonora para representar una amenaza mayoritariamente invisible, la obra constituye un laboratorio acústico excepcionalmente limpio. Se plantea un marco metodológico basado en cuatro variables observables: la progresión espectral de la ilusión de Shepard-Risset acoplada a un pulso mecánico constante, el rango dinámico real y el factor de cresta (<em>Crest Factor</em>) entre pisos de silencio y transitorios balísticos, la densidad de energía subarmónica por debajo de los 60 Hz y la respuesta en frecuencia según el medio de propagación (captura aérea multipunto frente a registros subacuáticos con hidrófonos).</p>
+        <p style="margin-bottom:0;"><strong>Palabras clave:</strong> estética sonora cuantitativa, física acústica, psicoacústica, <em>Dunkirk</em>, tono de Shepard-Risset, factor de cresta, guerra acústica.</p>
+      </div>
 
-      <article class="card">
-        <div class="mono">K.001 &middot; TEASER / RESUMEN E INTRODUCCIÓN &middot; PDF</div>
-        <h2>Análisis cuantitativo para una estética sonora: física acústica y arquitectura de la tensión en <em>Dunkirk</em> (2017)</h2>
-        <p>
-          Desplazamiento del análisis cinematográfico hacia la física acústica y la psicoacústica cuantitativa: ilusión de Shepard-Risset, factor de cresta, energía subarmónica menor a 60 Hz y propagación aérea frente a registros subacuáticos.
-        </p>
-        <div class="actions">
-          <a class="btn" href="papers/dunkirk_estetica_sonora_teaser.pdf" download>DESCARGAR PDF (TEASER)</a>
-          <a class="btn btn-ghost" href="papers/dunkirk_estetica_sonora_teaser.pdf" target="_blank" rel="noopener">VER EN NAVEGADOR</a>
-        </div>
-      </article>
+      <h2>1. Introducción</h2>
+
+      <h3>1.1. Genealogía bélica de la ingeniería acústica y el secuestro subjetivo</h3>
+      <p>Antes de convertirse en un oficio asociado a la industria musical o al entretenimiento audiovisual, la manipulación deliberada del sonido nació como una disciplina táctica vinculada a la guerra. Desde los instrumentos de viento metálicos empleados en la antigüedad para proyectar superioridad numérica y fracturar la cohesión enemiga, hasta las sirenas <em>Jericho-Trompete</em> acopladas al tren de aterrizaje de los bombarderos en picado Junkers Ju 87 (<em>Stuka</em>) durante la Segunda Guerra Mundial, la ingeniería acústica primigenia persiguió un objetivo estrictamente físico y operativo: alterar el sistema nervioso del adversario mediante presión sonora, frecuencia y direccionalidad.</p>
+      <p>Con la profesionalización del entretenimiento en tiempos de paz, la práctica acústica quedó progresivamente subsumida bajo las exigencias de la música comercial y la narrativa audiovisual. Ese desplazamiento produjo una fractura epistemológica: mientras los ingenieros continuaron trabajando con leyes de propagación de ondas, impedancia y respuesta polar, la crítica cinematográfica secuestró el discurso sobre el sonido y lo confinó a la metáfora subjetiva.</p>
+
+      <h3>1.2. El problema: traducir la percepción estética en variables físicas</h3>
+      <p>El método científico exige someter las hipótesis sobre un fenómeno a verificación mediante observables cuantificables. Si bien la vivencia íntima de un espectador es subjetiva, el estímulo físico que desencadena una reacción fisiológica de alerta es completamente medible. La diferencia entre registrar una voz con un micrófono de solapa (<em>lavalier</em>) a pocos centímetros de la fuente y hacerlo con un arreglo multipunto aéreo (<em>boom</em>) a varios metros no es una cuestión de gusto, sino de física de recintos: el primero maximiza el sonido directo y amplifica artificialmente los graves por efecto de proximidad; el segundo permite que la onda recorra el aire e integre las reflexiones tempranas, modificando la relación directo-reverberante (D/R).</p>
+
+      <h3>1.3. Justificación de <em>Dunkirk</em> (2017) como laboratorio acústico</h3>
+      <ol>
+        <li><strong>Limpieza del conjunto de datos:</strong> <em>Dunkirk</em> reduce el habla humana al mínimo funcional, permitiendo analizar secuencias extensas dominadas por eventos físicos, transitorios y estructuras rítmicas.</li>
+        <li><strong>Continuidad histórica con la guerra acústica:</strong> El enemigo rara vez aparece en cuadro; su presencia se impone a través del sonido (disparos, bombardeos y sirenas de picado).</li>
+        <li><strong>Heterogeneidad de medios físicos:</strong> El diseño sonoro de Richard King articula registros reales en espacios abiertos, cabinas aéreas y propagación subacuática capturada mediante hidrófonos.</li>
+      </ol>
+
+      <h3>1.4. Pregunta de investigación, hipótesis y objetivos</h3>
+      <p>Este trabajo responde a una pregunta central: <strong>¿mediante qué variables acústicas cuantificables construye <em>Dunkirk</em> (2017) su arquitectura de tensión física y cómo pueden abstraerse dichos principios en un modelo técnico replicable?</strong></p>
+      <ol>
+        <li><strong>Caracterizar la ilusión psicoacústica continua:</strong> Medir en el dominio tiempo-frecuencia el tono de Shepard-Risset y su sincronización con el pulso mecánico constante.</li>
+        <li><strong>Cuantificar el rango dinámico real:</strong> Calcular la envolvente RMS y el factor de cresta entre pisos de silencio ambiental y transitorios no comprimidos.</li>
+        <li><strong>Evaluar la espacialidad y el medio de propagación:</strong> Contrastar la distribución espectral (incluyendo energía por debajo de 60 Hz) entre capturas aéreas y subacuáticas.</li>
+        <li><strong>Derivar un protocolo técnico aplicable:</strong> Traducir las relaciones empíricas en lineamientos para un sistema propio de captura y procesamiento acústico de espectro extendido.</li>
+      </ol>
     </main>
 
     <footer class="mono">
