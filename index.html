@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giordano Bruno Center for Strategic Studies</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #161920;
+      --ink: #eceef2;
+      --muted: #9aa3b2;
+      --line: #282e3a;
+      --accent: #d4b483;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+      padding: 3rem 1.5rem 5rem;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2rem;
+      margin-bottom: 3rem;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 400;
+      margin: 0.6rem 0 0.8rem;
+      letter-spacing: -0.01em;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin-top: 1rem;
+    }
+    .meta-row a { color: var(--muted); text-decoration: none; }
+    .meta-row a:hover { color: var(--accent); }
+    .section-label {
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      color: var(--accent);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 2rem;
+    }
+    .card h2 {
+      font-size: 1.35rem;
+      font-weight: 400;
+      margin: 0.6rem 0 0.9rem;
+      line-height: 1.35;
+    }
+    .card p {
+      color: #c9cfd9;
+      font-size: 0.98rem;
+      margin-bottom: 1.5rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.7rem 1.25rem;
+      border: 1px solid var(--accent);
+      color: var(--bg);
+      background: var(--accent);
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="mono">NEW YORK, NY &middot; INDEPENDENT RESEARCH</div>
+      <h1>Giordano Bruno Center for Strategic Studies</h1>
+      <p style="color: var(--muted); max-width: 620px;">
+        Investigación independiente en estética cuantitativa, análisis del discurso, filología crítica y ciencia de datos.
+      </p>
+      <div class="meta-row mono">
+        <span>DIRECTOR: JUAN CARLOS EUREA QUEVEDO</span>
+        <a href="https://orcid.org/0000-0003-2989-0492" target="_blank" rel="noopener">ORCID: 0000-0003-2989-0492</a>
+        <a href="mailto:eurea.founder@gbrunocenter.org">eurea.founder@gbrunocenter.org</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="mono section-label">CATÁLOGO DE INVESTIGACIÓN &mdash; SERIE ESTÉTICA CUANTITATIVA</div>
+
+      <article class="card">
+        <div class="mono">K.001 &middot; TEASER / RESUMEN E INTRODUCCIÓN &middot; PDF</div>
+        <h2>Análisis cuantitativo para una estética sonora: física acústica y arquitectura de la tensión en <em>Dunkirk</em> (2017)</h2>
+        <p>
+          Desplazamiento del análisis cinematográfico hacia la física acústica y la psicoacústica cuantitativa: ilusión de Shepard-Risset, factor de cresta, energía subarmónica menor a 60 Hz y propagación aérea frente a registros subacuáticos.
+        </p>
+        <div class="actions">
+          <a class="btn" href="papers/dunkirk_estetica_sonora_teaser.pdf" download>DESCARGAR PDF (TEASER)</a>
+          <a class="btn btn-ghost" href="papers/dunkirk_estetica_sonora_teaser.pdf" target="_blank" rel="noopener">VER EN NAVEGADOR</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="mono">
+      &copy; 2026 GIORDANO BRUNO CENTER FOR STRATEGIC STUDIES &middot; PER ASPERA AD ASTRA
+    </footer>
+  </div>
+</body>
+</html>
