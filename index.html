@@ -1,0 +1,1865 @@
+@@ -1,172 +1,1729 @@
+<!DOCTYPE html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giordano Bruno Center — Dunkirk (K.001 Teaser)</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scriptorium Bodoni — Sistema Epistémico de Maestría (SEM)</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #161920;
+      --ink: #eceef2;
+      --muted: #9aa3b2;
+      --line: #282e3a;
+      --accent: #d4b483;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      --desk: #24201b;
+      --bar: #161411;
+      --bar-border: #3d362d;
+      --parchment: #f4ecda;
+      --parchment-alt: #ece2cc;
+      --ink: #1e1a16;
+      --ink-soft: #4e453b;
+      --lapis: #1b365d;
+      --vermilion: #7d1f1b;
+      --malachite: #264d3b;
+      --amber: #8d4918;
+      --gold: #9a7319;
+      --gold-pale: #efe2be;
+      --rule: rgba(122, 92, 34, 0.38);
+      --serif: "EB Garamond", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --mono: "IBM Plex Mono", "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+      padding: 2.5rem 1.25rem 4rem;
+      font-family: var(--serif);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+
+    /* -------- Top Workshop Bar (hidden in print) -------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bar);
+      color: #eee4d0;
+      border-bottom: 1px solid var(--bar-border);
+      font-size: 0.88rem;
+      padding: 0.55rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    header {
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 1.8rem;
+      margin-bottom: 2.2rem;
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      letter-spacing: 0.04em;
+    }
+    .brand strong {
+      font-variant: small-caps;
+      font-size: 1rem;
+      color: #e8cfa0;
+      letter-spacing: 0.08em;
+    }
+    header h1 {
+      font-size: 1.9rem;
+      font-weight: 400;
+      margin: 0.6rem 0 0.8rem;
+      line-height: 1.25;
+    .brand span {
+      color: #b7aa92;
+      font-size: 0.8rem;
+    }
+    .meta-row {
+    .bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 1rem;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    button, select, input[type="number"], .file-btn {
+      font-family: var(--serif);
+      font-size: 0.84rem;
+      color: #efe6d4;
+      background: #2b251f;
+      border: 1px solid #594e3f;
+      padding: 0.28rem 0.62rem;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    button:hover, select:hover, .file-btn:hover {
+      background: #3a3128;
+      border-color: #9a7319;
+    }
+    button.primary {
+      background: #5c1a17;
+      border-color: #8f312c;
+    }
+    button.primary:hover {
+      background: #73201c;
+    }
+    .meta-row a { color: var(--accent); text-decoration: none; }
+    .meta-row a:hover { text-decoration: underline; }
+    .toolbar {
+    .file-btn input { display: none; }
+    .status-pill {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid #4d4336;
+      color: #d8c6a0;
+      background: #1f1b16;
+    }
+
+    /* -------- Collapsible Workshop Drawer -------- */
+    .drawer {
+      display: none;
+      background: #1d1915;
+      color: #e9dec8;
+      border-bottom: 1px solid #4a4033;
+      padding: 0.9rem 1.2rem;
+    }
+    .drawer.open { display: block; }
+    .drawer-grid {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.9rem 1.2rem;
+      font-size: 0.82rem;
+    }
+    .drawer h4 {
+      margin: 0 0 0.35rem 0;
+      font-variant: small-caps;
+      color: #e0c182;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid #3c342b;
+      padding-bottom: 0.2rem;
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: 95px 1fr 38px;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0.28rem 0;
+    }
+    .slider-row input[type="range"] { width: 100%; accent-color: #9a7319; }
+    .slider-row .val { font-family: var(--mono); font-size: 0.72rem; text-align: right; color: #d7c7a8; }
+    .inline-ctl { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.3rem 0; }
+    .hint { color: #a79a84; font-size: 0.75rem; margin: 0.25rem 0 0 0; line-height: 1.35; }
+
+    /* -------- Navigation Jump Strip -------- */
+    .jumpbar {
+      background: #1c1814;
+      border-bottom: 1px solid #362f26;
+      padding: 0.35rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.4rem;
+      justify-content: center;
+      gap: 0.4rem 1.1rem;
+      font-size: 0.8rem;
+    }
+    .btn {
+      cursor: pointer;
+      display: inline-block;
+      padding: 0.65rem 1.15rem;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: var(--bg);
+    .jumpbar a {
+      color: #cdbfa3;
+      text-decoration: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.05em;
+      font-variant: small-caps;
+      letter-spacing: 0.06em;
+      border-bottom: 1px solid transparent;
+    }
+    .btn-ghost {
+      background: transparent;
+    .jumpbar a:hover { color: #f0d79f; border-bottom-color: #9a7319; }
+
+    /* -------- Codex Container (Spread vs Single) -------- */
+    .codex-wrap {
+      padding: 1.8rem 1rem 4rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2.2rem;
+    }
+
+    .spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      width: min(1420px, 98vw);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.58);
+      position: relative;
+    }
+    .spread.single-opening {
+      grid-template-columns: min(740px, 96vw);
+      width: auto;
+    }
+    .spread.single-opening .folio::after { display: none; }
+
+    body.mode-continuous .codex-wrap {
+      gap: 1.5rem;
+    }
+    body.mode-continuous .spread {
+      grid-template-columns: min(860px, 96vw);
+      width: auto;
+      gap: 1.5rem;
+      box-shadow: none;
+    }
+    body.mode-continuous .folio {
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+    body.mode-continuous .folio::after { display: none; }
+
+    /* -------- Individual Folio -------- */
+    .folio {
+      position: relative;
+      background: var(--parchment);
+      color: var(--ink);
+      border-color: var(--line);
+    }
+    .paper {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 2.2rem 2rem;
+    }
+    .abstract {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 1.2rem 0;
+      margin: 1.5rem 0 2rem;
+      font-size: 0.95rem;
+      color: #d5dae3;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--accent);
+      margin: 2rem 0 0.8rem;
+      border-bottom: 1px solid var(--line);
+      min-height: 920px;
+      padding: 2.8rem 2.2rem 3rem 2.2rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Subtle spine gutter shadow on open spreads */
+    .folio.verso::after {
+      content: "";
+      position: absolute;
+      top: 0; right: 0; bottom: 0; width: 34px;
+      background: linear-gradient(to left, rgba(28, 20, 10, 0.16), transparent);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .folio.recto::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; bottom: 0; width: 34px;
+      background: linear-gradient(to right, rgba(28, 20, 10, 0.14), transparent);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* Palimpsest Background Layer (scriptio inferior) */
+    .pal-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse at 20% 15%, rgba(255,250,238,0.45), transparent 60%),
+        radial-gradient(ellipse at 85% 85%, rgba(168,140,94,0.16), transparent 65%),
+        var(--parchment);
+    }
+    .pal-layer img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      mix-blend-mode: multiply;
+      filter: sepia(0.28) contrast(0.94) brightness(1.04);
+    }
+    /* Non-destructive crop mask via CSS framing for Folio 01 catalog strip */
+    .pal-layer img.crop-f1 {
+      object-position: 50% 8%;
+      transform: scale(1.18);
+      transform-origin: 50% 12%;
+    }
+    /* Parchment wash guarantees readability without touching the original PNG */
+    .pal-veil {
+      position: absolute;
+      inset: 0;
+      background: rgba(244, 236, 218, 0.22);
+      pointer-events: none;
+    }
+
+    /* Thin ruling lines (mímesis de pautado discreto) */
+    .folio-frame {
+      position: absolute;
+      inset: 14px;
+      border: 1px solid var(--rule);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .folio-frame::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 0.5px solid rgba(125, 31, 27, 0.22);
+    }
+
+    /* Foreground scriptio superior */
+    .folio-inner {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .folio-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.35rem;
+      margin-bottom: 1.15rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      font-variant: small-caps;
+    }
+    h3 {
+    .folio-head .rub { color: var(--vermilion); font-weight: 600; }
+    .folio-head .num { color: var(--lapis); font-family: var(--serif); font-weight: 600; }
+
+    /* Two-column Glossed Layout (Textus + outer Glossa Ordinaria) */
+    .glossed {
+      display: grid;
+      gap: 1.1rem;
+      flex: 1;
+      align-items: start;
+    }
+    .folio.recto .glossed,
+    .folio.opening .glossed {
+      grid-template-columns: 1fr 185px;
+    }
+    .folio.verso .glossed {
+      grid-template-columns: 185px 1fr;
+    }
+    .folio.verso .textus { order: 2; }
+    .folio.verso .glossa {
+      order: 1;
+      border-right: 1px dashed var(--rule);
+      border-left: none;
+      padding-right: 0.85rem;
+      padding-left: 0;
+    }
+    .folio.recto .glossa,
+    .folio.opening .glossa {
+      border-left: 1px dashed var(--rule);
+      padding-left: 0.85rem;
+    }
+
+    body.mode-continuous .folio.verso .glossed {
+      grid-template-columns: 1fr 205px;
+    }
+    body.mode-continuous .folio.verso .textus { order: 1; }
+    body.mode-continuous .folio.verso .glossa {
+      order: 2;
+      border-left: 1px dashed var(--rule);
+      border-right: none;
+      padding-left: 0.85rem;
+      padding-right: 0;
+    }
+
+    /* Typography & Epistemological Elements */
+    .doc-title {
+      font-size: 1.95rem;
+      line-height: 1.18;
+      color: var(--lapis);
+      margin: 0.5rem 0 0.25rem 0;
+      font-weight: 600;
+    }
+    .doc-kicker {
+      font-variant: small-caps;
+      color: var(--vermilion);
+      letter-spacing: 0.12em;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .sec-title {
+      font-size: 1.24rem;
+      color: var(--lapis);
+      margin: 0 0 0.55rem 0;
+      font-weight: 600;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.25);
+      padding-bottom: 0.22rem;
+    }
+    .sec-kicker {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--vermilion);
+      margin-bottom: 0.1rem;
+      font-weight: 700;
+    }
+
+    .dropcap {
+      float: left;
+      font-size: 3.35rem;
+      line-height: 0.78;
+      padding: 0.18rem 0.52rem 0.08rem 0.42rem;
+      margin: 0.08rem 0.55rem 0.1rem 0;
+      color: var(--gold-pale);
+      background: var(--lapis);
+      border: 1.5px solid var(--gold);
+      font-weight: 700;
+    }
+
+    .lead {
+      font-size: 1.02rem;
+      margin: 0 0 0.9rem 0;
+      text-align: justify;
+    }
+
+    .canon-box, .rubric-box, .disc-box, .evid-box {
+      border-left: 3px solid var(--lapis);
+      background: rgba(244, 236, 218, 0.74);
+      border-top: 1px solid rgba(27, 54, 93, 0.18);
+      border-right: 1px solid rgba(27, 54, 93, 0.18);
+      border-bottom: 1px solid rgba(27, 54, 93, 0.18);
+      padding: 0.7rem 0.85rem;
+      margin: 0.8rem 0;
+    }
+    .rubric-box {
+      border-left-color: var(--vermilion);
+      border-color: rgba(125, 31, 27, 0.22);
+      border-left-width: 3px;
+    }
+    .evid-box {
+      border-left-color: var(--malachite);
+      border-color: rgba(38, 77, 59, 0.24);
+      border-left-width: 3px;
+    }
+    .disc-box {
+      border-left-color: var(--amber);
+      border-color: rgba(141, 73, 24, 0.25);
+      border-left-width: 3px;
+    }
+
+    .box-head {
+      font-variant: small-caps;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin: 0 0 0.35rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .canon-box .box-head { color: var(--lapis); }
+    .rubric-box .box-head { color: var(--vermilion); }
+    .evid-box .box-head { color: var(--malachite); }
+    .disc-box .box-head { color: var(--amber); }
+
+    /* Editable fields */
+    textarea.ed, input.ed, div.ed {
+      width: 100%;
+      font-family: var(--serif);
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: rgba(255, 252, 244, 0.52);
+      border: 1px solid rgba(110, 88, 52, 0.24);
+      padding: 0.38rem 0.5rem;
+      line-height: 1.48;
+      border-radius: 1px;
+    }
+    textarea.ed {
+      resize: vertical;
+      min-height: 76px;
+    }
+    textarea.ed:focus, input.ed:focus, div.ed:focus {
+      outline: none;
+      border-color: var(--lapis);
+      background: rgba(255, 253, 247, 0.86);
+    }
+    .field-lbl {
+      display: block;
+      font-size: 0.72rem;
+      font-variant: small-caps;
+      letter-spacing: 0.06em;
+      color: var(--ink-soft);
+      margin: 0.42rem 0 0.14rem 0;
+      font-weight: 600;
+      margin: 1.4rem 0 0.5rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    /* Glossa Ordinaria column */
+    .glossa h5 {
+      margin: 0 0 0.35rem 0;
+      font-variant: small-caps;
+      color: var(--vermilion);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      border-bottom: 0.5px solid var(--rule);
+      padding-bottom: 0.15rem;
+    }
+    .glossa textarea.ed {
+      font-size: 0.82rem;
+      min-height: 110px;
+      background: rgba(255, 252, 244, 0.4);
+      border-style: dashed;
+    }
+    .glossa-meta {
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      margin-top: 0.5rem;
+      line-height: 1.38;
+    }
+    .dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+
+    /* Analytic Tables */
+    table.rubric-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.81rem;
+      margin: 0.6rem 0;
+      background: rgba(249, 243, 229, 0.76);
+    }
+    table.rubric-tbl th {
+      background: var(--lapis);
+      color: var(--gold-pale);
+      font-variant: small-caps;
+      font-weight: 600;
+      text-align: left;
+      padding: 0.38rem 0.4rem;
+      border: 1px solid rgba(154, 115, 25, 0.45);
+      letter-spacing: 0.04em;
+    }
+    table.rubric-tbl td {
+      padding: 0.35rem 0.38rem;
+      border: 1px solid rgba(154, 115, 25, 0.36);
+      vertical-align: top;
+      line-height: 1.35;
+    }
+    table.rubric-tbl tr:nth-child(even) td { background: rgba(236, 226, 204, 0.55); }
+    table.rubric-tbl td.col-100 { background: rgba(239, 226, 190, 0.52); }
+    table.rubric-tbl input.score-in {
+      width: 52px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 0.2rem;
+      color: var(--ink);
+      background: rgba(255, 253, 247, 0.88);
+      border: 1px solid rgba(27, 54, 93, 0.35);
+    }
+
+    /* Badges & Seal */
+    .badge {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.71rem;
+      font-weight: 700;
+      padding: 0.14rem 0.42rem;
+      border: 1px solid currentColor;
+      background: rgba(255, 252, 244, 0.78);
+    }
+    .b-red { color: var(--vermilion); }
+    .b-amber { color: var(--amber); }
+    .b-green { color: var(--malachite); }
+    .b-gold { color: var(--gold); background: var(--gold-pale); }
+    .b-lapis { color: var(--lapis); }
+
+    .folio-foot {
+      margin-top: auto;
+      padding-top: 0.6rem;
+      border-top: 0.75px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--ink-soft);
+      gap: 0.5rem;
+    }
+    .pal-tag {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--ink-soft);
+      opacity: 0.85;
+    }
+    p { margin-bottom: 0.95rem; color: #d5dae3; }
+    ol { margin: 0.6rem 0 1.2rem 1.4rem; color: #d5dae3; }
+    li { margin-bottom: 0.6rem; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+
+    .colophon-seal {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: rgba(236, 226, 204, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .colophon-seal::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 50%;
+      border: 1px dashed var(--vermilion);
+    }
+    .colophon-seal .pct {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--lapis);
+      line-height: 1.1;
+    }
+    .colophon-seal .lbl {
+      font-size: 0.65rem;
+      font-variant: small-caps;
+      letter-spacing: 0.08em;
+      color: var(--vermilion);
+    }
+
+    .add-row-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+    }
+    .btn-paper {
+      font-family: var(--serif);
+      font-size: 0.8rem;
+      color: var(--lapis);
+      background: rgba(244, 236, 218, 0.9);
+      border: 1px solid rgba(27, 54, 93, 0.45);
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+    }
+    .btn-paper:hover {
+      background: var(--gold-pale);
+      border-color: var(--gold);
+    }
+    .btn-del {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--vermilion);
+      background: transparent;
+      border: 1px solid rgba(125, 31, 27, 0.35);
+      padding: 0.05rem 0.35rem;
+      cursor: pointer;
+    }
+
+    ul.clean-list {
+      margin: 0.25rem 0 0.5rem 1.1rem;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+    ul.clean-list li { margin-bottom: 0.22rem; }
+
+    .checklist-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+      margin: 0.28rem 0;
+    }
+    .checklist-row input[type="checkbox"] {
+      margin-top: 0.28rem;
+      accent-color: var(--malachite);
+    }
+
+    /* -------- Responsive -------- */
+    @media (max-width: 980px) {
+      .spread { grid-template-columns: 1fr; width: min(760px, 96vw); gap: 1.4rem; box-shadow: none; }
+      .folio { box-shadow: 0 12px 32px rgba(0,0,0,0.45); min-height: auto; padding: 2rem 1.3rem; }
+      .folio::after { display: none; }
+      .folio.recto .glossed, .folio.verso .glossed, .folio.opening .glossed { grid-template-columns: 1fr; }
+      .folio.verso .textus { order: 1; }
+      .folio.verso .glossa { order: 2; border-right: none; border-left: 1px dashed var(--rule); padding-left: 0.7rem; padding-right: 0; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* -------- Print / PDF (US Letter, preserves palimpsest backgrounds) -------- */
+    @page { size: letter portrait; margin: 0; }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .paper { background: #fff; border: none; padding: 0; }
+      .toolbar { display: none; }
+      h2 { color: #111; border-color: #ccc; }
+      p, li, .abstract { color: #111; }
+      .meta-row a { color: #111; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { background: var(--parchment); }
+      .topbar, .drawer, .jumpbar, .add-row-bar, .btn-del, .no-print { display: none !important; }
+      .codex-wrap { padding: 0; gap: 0; display: block; }
+      .spread, .spread.single-opening, body.mode-continuous .spread {
+        display: block; width: auto; box-shadow: none; margin: 0;
+      }
+      .folio {
+        width: 8.5in;
+        min-height: 11in;
+        padding: 0.72in 0.62in 0.68in 0.62in;
+        box-shadow: none;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .folio:last-child { page-break-after: auto; break-after: auto; }
+      .folio::after { display: none !important; }
+      textarea.ed, input.ed {
+        border-color: rgba(110, 88, 52, 0.18);
+        background: rgba(255, 252, 244, 0.34);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="mono">K.001 &middot; SERIE DE ESTÉTICA CUANTITATIVA &middot; NEW YORK, NY</div>
+      <h1>Análisis cuantitativo para una estética sonora: física acústica y arquitectura de la tensión en <em>Dunkirk</em> (2017)</h1>
+      <div class="mono">JUAN CARLOS EUREA QUEVEDO &mdash; GIORDANO BRUNO CENTER FOR STRATEGIC STUDIES</div>
+      <div class="meta-row mono">
+        <a href="https://orcid.org/0000-0003-2989-0492" target="_blank" rel="noopener">ORCID: 0000-0003-2989-0492</a>
+        <a href="mailto:eurea.founder@gbrunocenter.org">eurea.founder@gbrunocenter.org</a>
+        <a href="https://gbrunocenter.org">gbrunocenter.org</a>
+
+  <!-- Workshop Topbar -->
+  <header class="topbar">
+    <div class="brand">
+      <strong>Scriptorium Bodoni</strong>
+      <span>Sistema Epistémico de Maestría · Códice Digital</span>
+    </div>
+    <div class="bar-actions">
+      <select id="moduleSel" title="Seleccionar módulo"></select>
+      <button id="btnViewMode" title="Alternar libro abierto vs. columna continua">Vista: Pliegos</button>
+      <button id="btnDrawer">Controles de taller</button>
+      <button id="btnPrint" class="primary">Imprimir / PDF</button>
+      <span id="saveStatus" class="status-pill">Guardado</span>
+    </div>
+  </header>
+
+  <!-- Collapsible Workshop Controls -->
+  <section id="drawer" class="drawer">
+    <div class="drawer-grid">
+      <div>
+        <h4>1. Rotación por semilla fija</h4>
+        <div class="inline-ctl">
+          <label for="seedInput">Semilla:</label>
+          <input id="seedInput" type="number" style="width:92px" />
+          <button id="btnApplySeed">Aplicar</button>
+          <button id="btnRandSeed">Azar</button>
+        </div>
+        <p class="hint">El folio 1r abre siempre con <strong>Sphaera (04)</strong>. Cada pliego posterior (1v–2r, 2v–3r…) recibe un folio determinista a partir de la semilla.</p>
+        <div class="inline-ctl" style="margin-top:0.55rem">
+          <button id="btnNewMod">+ Clonar módulo</button>
+          <button id="btnResetMod">Restaurar texto base</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <button class="btn" onclick="window.print()">GUARDAR / IMPRIMIR PDF</button>
+        <a class="btn btn-ghost" href="mailto:eurea.founder@gbrunocenter.org?subject=Consulta%20Paper%20K.001%20Dunkirk">CONTACTO INSTITUCIONAL</a>
+
+      <div>
+        <h4>2. Opacidad de scriptio inferior</h4>
+        <div id="opacityControls"></div>
+        <div class="inline-ctl" style="margin-top:0.35rem">
+          <label style="display:flex;align-items:center;gap:0.35rem;cursor:pointer;">
+            <input id="chkCropF1" type="checkbox" checked />
+            Ocultar franja de catálogo en Folio 01 (sin recortar PNG)
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <main class="paper">
+      <div class="abstract">
+        <p><strong>Resumen.</strong> La crítica cinematográfica convencional suele abordar el diseño sonoro mediante categorías impresionistas —como «atmósfera», «inmersión» o «peso dramático»— que impiden verificar cómo opera el sonido sobre el espectador. Este trabajo propone desplazar el análisis estético hacia la física acústica y la psicoacústica cuantitativa, tomando como caso de estudio <em>Dunkirk</em> (2017), dirigida por Christopher Nolan. Debido a su escasez deliberada de diálogos y a su dependencia estructural de la presión sonora para representar una amenaza mayoritariamente invisible, la obra constituye un laboratorio acústico excepcionalmente limpio. Se plantea un marco metodológico basado en cuatro variables observables: la progresión espectral de la ilusión de Shepard-Risset acoplada a un pulso mecánico constante, el rango dinámico real y el factor de cresta (<em>Crest Factor</em>) entre pisos de silencio y transitorios balísticos, la densidad de energía subarmónica por debajo de los 60 Hz y la respuesta en frecuencia según el medio de propagación (captura aérea multipunto frente a registros subacuáticos con hidrófonos).</p>
+        <p style="margin-bottom:0;"><strong>Palabras clave:</strong> estética sonora cuantitativa, física acústica, psicoacústica, <em>Dunkirk</em>, tono de Shepard-Risset, factor de cresta, guerra acústica.</p>
+      <div>
+        <h4>3. Archivos locales & respaldo</h4>
+        <div class="inline-ctl">
+          <label class="file-btn">Cargar 4 PNGs locales<input id="localPngs" type="file" multiple accept="image/png,image/jpeg" /></label>
+          <button id="btnExportJson">Exportar JSON</button>
+          <label class="file-btn">Importar JSON<input id="importJson" type="file" accept="application/json" /></label>
+          <button id="btnExportMd">Exportar .md</button>
+        </div>
+        <p class="hint">Para previsualizar en tu PC sin servidor, carga los 4 PNG exactos desde Descargas/Drive. Todo texto se guarda automáticamente en este navegador.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Section Jumps -->
+  <nav class="jumpbar">
+    <a href="#sec-portada">f. 1r · Portadilla</a>
+    <a href="#sec-i1">SEM-I1 · Guía Conceptual</a>
+    <a href="#sec-i2">SEM-I2 · Citas y Evidencia</a>
+    <a href="#sec-i3">SEM-I3 · Rúbrica (0–100%)</a>
+    <a href="#sec-colofon">Colofón de Cierre</a>
+  </nav>
+
+  <!-- Codex Pages Rendered Dynamically -->
+  <main id="codex" class="codex-wrap"></main>
+
+  <script>
+    /* =====================================================================
+       PALIMPSEST CATALOG — exact Google Drive filenames (no renaming needed)
+       ===================================================================== */
+    const PALIMPSESTOS = [
+      {
+        key: "01",
+        short: "01 · Decretum",
+        label: "Decretum Gratiani (cod. lat. 23 552, S. 352)",
+        file: "01_default_2_palimpsesto.png",
+        defaultOpacity: 0.22
+      },
+      {
+        key: "02",
+        short: "02 · Helice",
+        label: "Poema astronómico latino (Helice / Cynosura)",
+        file: "02_item_4152983_JP2_2906d473954403fcb308086_palimpsesto.png",
+        defaultOpacity: 0.16
+      },
+      {
+        key: "03",
+        short: "03 · Regiomontano",
+        label: "Regiomontano, Disputationes (Gallica bd6t54281627h)",
+        file: "03_Joannis_de_Monteregio_Disputationes_cont_palimpsesto.png",
+        defaultOpacity: 0.11
+      },
+      {
+        key: "04",
+        short: "04 · Sphaera",
+        label: "Sacrobosco / Regiomontano, Sphaera (Gallica bpt6k9131915r)",
+        file: "04_Joannis_de_Sacro_Bosco_Sphaera__Regiomon_palimpsesto.png",
+        defaultOpacity: 0.30
+      }
+    ];
+
+    // Runtime blob URL overrides when user picks local PNGs directly
+    const localOverrides = {};
+
+    /* =====================================================================
+       SEEDED PRNG (Mulberry32) — unpredictable spread order, repeatable
+       ===================================================================== */
+    function mulberry32(a) {
+      return function() {
+        let t = a += 0x6D2B79F5;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function folioForSpread(spreadIndex, seed) {
+      // Spread 0 (f. 1r opening) always uses 04 · Sphaera
+      if (spreadIndex === 0) return PALIMPSESTOS[3];
+      const rng = mulberry32((Number(seed) || 1600) ^ Math.imul(spreadIndex + 1, 2654435761));
+      const idx = Math.floor(rng() * PALIMPSESTOS.length);
+      return PALIMPSESTOS[idx];
+    }
+
+    /* =====================================================================
+       DEFAULT MODULES — Módulo IV (van Eemeren 2004) + Módulo MAT (clone)
+       ===================================================================== */
+    function createVanEemerenModule() {
+      return {
+        id: "mod-iv-eemeren-2004",
+        code: "SEM · MÓDULO IV",
+        title: "Teoría pragmadialéctica de la argumentación",
+        subtitle: "Frans H. van Eemeren & Rob Grootendorst — A Systematic Theory of Argumentation (Cambridge University Press, 2004)",
+        linea: "Análisis del Discurso y Argumentación · Giordano Bruno Center",
+        prereq: "Texto primario PDF cargado en NotebookLM antes de poblar SEM-I2",
+        repo: "github.com/[usuario]/sem-scriptorium-bodoni/mod-iv-eemeren",
+        fecha: "",
+        intentos: "1",
+        openingText: "Este códice constituye una unidad completa de adquisición, verificación textual y formalización bajo el Sistema Epistémico de Maestría (SEM). No resume superficialmente la obra: obliga a reconstruir la arquitectura teórica en SEM-I1, anclar citas literales verificadas en SEM-I2 y superar sin apuntes la rúbrica ponderada al 100% en SEM-I3 antes de pasar a la cadena editorial.",
+        openingGloss: "Estado inicial: 0%. Regla de compuertas:\n• No abrir SEM-I3 sin cerrar E-01..E-05 y D/C en SEM-I2.\n• No citar de memoria: toda página exacta proviene del PDF primario.",
+        i1Blocks: [
+          {
+            id: "i1-1",
+            kicker: "SEM-I1 · Núcleo Metateórico",
+            title: "§ 1. Los cuatro principios fundacionales",
+            canon: "La pragmadialéctica integra una dimensión pragmática (actos de habla en contexto real) y una dimensión dialéctica (normas críticas de resolución racional), articuladas sobre cuatro pilares: funcionalización, externalización, socialización y dialectificación.",
+            gloss: "Glosa interlinear rápida:\n• Funcionalización → para qué sirve el acto verbal.\n• Externalización → compromisos dichos, no «mente».\n• Socialización → diálogo entre partes.\n• Dialectificación → estándar crítico ideal.",
+            notes: "1. Funcionalización (tratar la argumentación como acto de habla complejo dirigido a resolver una diferencia de opinión):\n\n2. Externalización (analizar compromisos públicos verificables y evitar psicologismo):\n\n3. Socialización (diferencia entre protagonista y antagonista):\n\n4. Dialectificación (evaluar frente a un modelo crítico ideal):\n\nEjemplo NUEVO propio (no tomado del libro):"
+          },
+          {
+            id: "i1-2",
+            kicker: "SEM-I1 · Modelo Ideal",
+            title: "§ 2. Las cuatro etapas de una discusión crítica",
+            canon: "Todo intercambio argumentativo orientado a resolver una diferencia de opinión según el mérito se reconstruye idealmente en cuatro etapas secuenciales: confrontación, apertura, argumentación y clausura.",
+            gloss: "Alerta de trampa:\nLas etapas del modelo ideal NO siempre aparecen en orden lineal en el discurso real; en la práctica pueden superponerse o quedar implícitas.",
+            notes: "1. Etapa de confrontación (explicitación de la diferencia simple/múltiple, no mixta/mixta):\n\n2. Etapa de apertura (asignación de roles, carga de la prueba y puntos de partida compartidos):\n\n3. Etapa de argumentación (defensa metódica y reacciones críticas):\n\n4. Etapa de clausura (resultado: retiro de la duda o retiro del punto de vista):\n\n¿Qué etapa suele omitirse o camuflarse en el corpus que analizas?"
+          },
+          {
+            id: "i1-3",
+            kicker: "SEM-I1 · Reconstrucción Analítica",
+            title: "§ 3. Transformaciones, premisas implícitas y estructura",
+            canon: "La reconstrucción analítica convierte el discurso empírico en una representación evaluable mediante cuatro transformaciones (borrado, adición, sustitución y permutación), identificando premisas implícitas y distinguiendo estructuras única, múltiple, coordinada y subordinada.",
+            gloss: "Criterio de rigor:\nUna premisa implícita se reconstruye con el mínimo lógico-pragmático necesario, no añadiendo disparates para hacer fácil la refutación (hombre de paja).",
+            notes: "• Borrado (deletion):\n• Adición (addition):\n• Sustitución (substitution):\n• Permutación (permutation):\n\n• Diferencia práctica entre argumentación múltiple vs. coordinada vs. subordinada:\n\n• Regla para rescatar premisas implícitas sin deformar la postura del autor:"
+          },
+          {
+            id: "i1-4",
+            kicker: "SEM-I1 · Normatividad y Falacias",
+            title: "§ 4. Reglas de la discusión crítica y teoría de las falacias",
+            canon: "En la pragmadialéctica, una falacia deja de reducirse a un defecto lógico aislado: es cualquier violación de las reglas de una discusión crítica que obstaculiza o impide resolver la diferencia de opinión de manera razonable. Coteja en tu PDF (SEM-I2) el orden exacto de las 15 reglas procedimentales y los 10 mandamientos prácticos.",
+            gloss: "Lista de las 10 reglas (verificar numeración exacta en tu PDF):\nLibertad · Carga de la prueba · Punto de vista · Relevancia · Premisa implícita · Punto de partida · Validez · Esquemas · Clausura · Uso.",
+            notes: "Mapa de reglas clave + falacia típica que infringe cada una:\n\n- Libertad:\n- Carga de la prueba:\n- Punto de vista:\n- Relevancia:\n- Premisa implícita:\n- Punto de partida:\n- Validez:\n- Esquemas argumentativos:\n- Clausura:\n- Uso:"
+          }
+        ],
+        i2Evidence: [
+          { id: "E-01", fuente: "van Eemeren & Grootendorst (2004)", cap: "", pag: "", cita: "", glosa: "Definición exacta de pragmadialéctica y los 4 principios metateóricos." },
+          { id: "E-02", fuente: "van Eemeren & Grootendorst (2004)", cap: "", pag: "", cita: "", glosa: "Las cuatro etapas de la discusión crítica y su función resolutiva." },
+          { id: "E-03", fuente: "van Eemeren & Grootendorst (2004)", cap: "", pag: "", cita: "", glosa: "Modelo procedimental de 15 reglas y/o Código de Conducta (10 mandamientos) con numeración exacta del PDF." },
+          { id: "E-04", fuente: "van Eemeren & Grootendorst (2004)", cap: "", pag: "", cita: "", glosa: "Transformaciones analíticas y criterio para reconstruir premisas implícitas." },
+          { id: "E-05", fuente: "van Eemeren & Grootendorst (2004)", cap: "", pag: "", cita: "", glosa: "Definición de falacia como violación de una regla de la discusión crítica." }
+        ],
+        i2Discrepancies: [
+          { id: "D-01", tipo: "Discrepancia / Límite", ref: "E-03", nota: "Contrastar dónde termina el modelo ideal normativo frente a los intercambios reales con asimetría de poder o mala fe estratégica." },
+          { id: "C-01", tipo: "Contraejemplo", ref: "E-05", nota: "Anotar un caso discursivo donde un argumento aparentemente falaz cumpla una función legítima o viceversa." }
+        ],
+        gate23: [
+          { id: "g1", text: "Cada ficha E-xx contiene cita literal entre comillas, capítulo y número exacto de página verificado contra el PDF primario.", done: false },
+          { id: "g2", text: "La numeración exacta de las reglas en la edición de 2004 quedó cotejada directamente en el libro (no copiada de resúmenes).", done: false },
+          { id: "g3", text: "Existe al menos una discrepancia (D-xx) o contraejemplo real (C-xx) que ponga a prueba los límites del modelo.", done: false }
+        ],
+        i3Blocks: {
+          bloqueA: "",
+          bloqueB: "",
+          bloqueC: "",
+          glossA: "Condición de cierre:\nTodo Bloque A, B y C se redacta en ciego (sin abrir SEM-I1 ni el PDF). Si dudas, marca la laguna aquí en lugar de maquillar.",
+          correcciones: "",
+          ataque: "",
+          ajuste: ""
+        },
+        rubric: [
+          { id: "r1", crit: "1. Comprensión conceptual", peso: 20, b0: "Repite jerga sin explicar el mecanismo.", b1: "Intuición parcial; falla en casos límite.", b2: "Claro; falta un matiz estructural.", b3: "Reconstruye con ejemplo nuevo y rigor total.", score: 0 },
+          { id: "r2", crit: "2. Validez y reglas pragmadialécticas", peso: 25, b0: "Confunde supuestos o etapas.", b1: "Cae en 2+ trampas o inversiones.", b2: "1 imprecisión menor.", b3: "Supera casos trampa y acota condiciones de validez.", score: 0 },
+          { id: "r3", crit: "3. Trazabilidad textual (SEM-I2)", peso: 20, b0: "Sin citas o pura paráfrasis.", b1: "Cita sin página o edición.", b2: "Cita exacta sin contraste D/C.", b3: "Citas verificadas + discrepancia/contraejemplo.", score: 0 },
+          { id: "r4", crit: "4. Ejecución aplicada en ciego", peso: 25, b0: "Saltos o juicio subjetivo.", b1: "Reconstrucción incompleta.", b2: "Análisis sólido con detalle menor.", b3: "Disección completa de discurso real sin saltos.", score: 0 },
+          { id: "r5", crit: "5. Transferencia editorial", peso: 10, b0: "No reutilizable.", b1: "Notas dispersas.", b2: "Borrador ordenado.", b3: "Listo para LaTeX / GitHub / cadena de producción.", score: 0 }
+        ]
+      };
+    }
+
+    function createMathTemplateModule() {
+      return {
+        id: "mod-mat-01",
+        code: "SEM · MAT-01",
+        title: "Primer Nodo de Matemáticas (por definir)",
+        subtitle: "Plantilla clonada — asignar tema, libro/curso base (UCV / MIT 18 / Stanford) y prerrequisitos",
+        linea: "Matemáticas Aplicadas a Data Science e IA · Giordano Bruno Center",
+        prereq: "Definir nodo y subir fuente primaria (PDF / apuntes) a NotebookLM",
+        repo: "github.com/[usuario]/sem-scriptorium-bodoni/mod-mat-01",
+        fecha: "",
+        intentos: "1",
+        openingText: "Este folio clona exactamente la arquitectura multipágina del Módulo IV para tu primer nodo de matemáticas. Sustituye el título, carga las definiciones formales en SEM-I1, fija teoremas/páginas exactas en SEM-I2 y deriva en ciego con chequeo explícito de unidades, dominios y casos límite en SEM-I3.",
+        openingGloss: "Regla matemática inviolable:\n• Declarar supuestos antes de derivar.\n• Cero saltos algebraicos ocultos.\n• Verificar dominio, signo, unidades y caso límite.",
+        i1Blocks: [
+          {
+            id: "m1-1",
+            kicker: "SEM-I1 · Intuición y Definiciones",
+            title: "§ 1. Objeto matemático, intuición geométrica y dominio",
+            canon: "[Escribir aquí la definición formal del nodo, aclarando el significado real de cada símbolo y las condiciones de existencia.]",
+            gloss: "Glosa interlinear:\nPara cada símbolo anotar:\n• Qué mide en realidad.\n• En qué conjunto vive (ℝ, ℂ, ℝⁿ...).\n• Cuándo deja de existir.",
+            notes: "Intuición en lenguaje llano:\n\nDefinición formal y notación exacta:\n\nRestricciones de dominio / hipótesis de partida:\n\nEjemplo concreto mínimo (a mano):"
+          },
+          {
+            id: "m1-2",
+            kicker: "SEM-I1 · Estructura Deductiva",
+            title: "§ 2. Teoremas nucleares y derivación paso a paso",
+            canon: "[Indicar qué teoremas o lemas se encadenan, qué hipótesis requiere cada uno y qué conclusión exacta habilita.]",
+            gloss: "Control de pasos:\nSi no puedes justificar el paso k → k+1 con una propiedad explícita, ahí hay un hueco.",
+            notes: "Paso 1 (supuestos declarados):\n\nPaso 2 (transformaciones explícitas):\n\nPaso 3 (conclusión y verificación de signo / unidades):\n\nInterpretación geométrica o aplicada:"
+          }
+        ],
+        i2Evidence: [
+          { id: "E-01", fuente: "[Libro / curso base]", cap: "", pag: "", cita: "", glosa: "Definición exacta y notación estándar del texto de referencia." },
+          { id: "E-02", fuente: "[Libro / curso base]", cap: "", pag: "", cita: "", glosa: "Enunciado completo del teorema principal con todas sus hipótesis." },
+          { id: "E-03", fuente: "[Libro / curso base]", cap: "", pag: "", cita: "", glosa: "Demostración o caso canónico de referencia." }
+        ],
+        i2Discrepancies: [
+          { id: "D-01", tipo: "Caso frontera / Patológico", ref: "E-02", nota: "Anotar un ejemplo donde falla una hipótesis y el teorema se rompe." },
+          { id: "C-01", tipo: "Contraejemplo", ref: "E-02", nota: "Construir un contraejemplo explícito que muestre por qué no puede relajarse una condición." }
+        ],
+        gate23: [
+          { id: "g1", text: "Definiciones, hipótesis y cuantificadores copiados literalmente desde la fuente primaria.", done: false },
+          { id: "g2", text: "Al menos un caso patológico o contraejemplo documentado en D/C.", done: false },
+          { id: "g3", text: "Notación consistente sin ambigüedad entre variables, parámetros y constantes.", done: false }
+        ],
+        i3Blocks: {
+          bloqueA: "",
+          bloqueB: "",
+          bloqueC: "",
+          glossA: "En ciego:\nDerivar sin mirar apuntes, probar un caso extremo (0, 1, ∞, singularidad) y comprobar en Python solo después de cerrar a mano.",
+          correcciones: "",
+          ataque: "",
+          ajuste: ""
+        },
+        rubric: [
+          { id: "r1", crit: "1. Intuición y significado de símbolos", peso: 20, b0: "Manipula símbolos a ciegas.", b1: "Intuición difusa.", b2: "Claro salvo 1 límite.", b3: "Traduce cada símbolo y da ejemplo nuevo.", score: 0 },
+          { id: "r2", crit: "2. Hipótesis y validez", peso: 25, b0: "Omite condiciones.", b1: "Falla en casos borde.", b2: "1 descuido menor.", b3: "Declara hipótesis y resuelve trampas.", score: 0 },
+          { id: "r3", crit: "3. Trazabilidad de fuentes (SEM-I2)", peso: 15, b0: "Sin referencia.", b1: "Sin página o teorema.", b2: "Exacto sin D/C.", b3: "Enunciados literales + contraejemplo.", score: 0 },
+          { id: "r4", crit: "4. Derivación y chequeos formales", peso: 30, b0: "Saltos algebraicos.", b1: "Derivación incompleta.", b2: "Correcta con errata menor.", b3: "Paso a paso + unidades, signo y límites.", score: 0 },
+          { id: "r5", crit: "5. Transferencia (LaTeX / Python)", peso: 10, b0: "No reusable.", b1: "Notas sueltas.", b2: "Casi listo.", b3: "Listo para notebook / GitHub / paper.", score: 0 }
+        ]
+      };
+    }
+
+    /* =====================================================================
+       STATE & PERSISTENCE (localStorage)
+       ===================================================================== */
+    const STORAGE_KEY = "sem_scriptorium_bodoni_v1";
+
+    function defaultState() {
+      return {
+        seed: 1600,
+        viewMode: "spread",
+        cropF1: true,
+        opacities: { "01": 0.22, "02": 0.16, "03": 0.11, "04": 0.30 },
+        activeModuleId: "mod-iv-eemeren-2004",
+        modules: [createVanEemerenModule(), createMathTemplateModule()]
+      };
+    }
+
+    let state = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.modules || !parsed.modules.length) return defaultState();
+        return Object.assign(defaultState(), parsed);
+      } catch {
+        return defaultState();
+      }
+    })();
+
+    let saveTimer = null;
+    function scheduleSave() {
+      const pill = document.getElementById("saveStatus");
+      pill.textContent = "Guardando…";
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          pill.textContent = "Guardado";
+        } catch {
+          pill.textContent = "Sin espacio local";
+        }
+      }, 220);
+    }
+
+    function activeMod() {
+      return state.modules.find(m => m.id === state.activeModuleId) || state.modules[0];
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function calcTotal(mod) {
+      let sum = 0;
+      let weightSum = 0;
+      mod.rubric.forEach(r => {
+        const w = Number(r.peso) || 0;
+        const s = Math.max(0, Math.min(100, Number(r.score) || 0));
+        weightSum += w;
+        sum += (w * s) / 100;
+      });
+      return { total: Math.round(sum * 10) / 10, weightSum };
+    }
+
+    function bandClass(pct) {
+      if (pct >= 100) return "b-gold";
+      if (pct >= 80) return "b-green";
+      if (pct >= 50) return "b-amber";
+      return "b-red";
+    }
+
+    function bandLabel(pct) {
+      if (pct >= 100) return "100% · Cierre";
+      if (pct >= 80) return "Pulir matiz";
+      if (pct >= 50) return "Corregir laguna";
+      return "Rehacer desde I1";
+    }
+
+    function imgSrc(pal) {
+      return localOverrides[pal.key] || ("palimpsestos/" + pal.file);
+    }
+
+    /* =====================================================================
+       RENDERING: FOLIOS & SEEDED SPREADS
+       ===================================================================== */
+    function folioTag(idx) {
+      // idx 0 -> 1r, idx 1 -> 1v, idx 2 -> 2r, idx 3 -> 2v...
+      if (idx === 0) return "f. 1r";
+      const leaf = Math.floor((idx + 1) / 2);
+      const side = idx % 2 === 1 ? "v" : "r";
+      return `f. ${leaf}${side}`;
+    }
+
+    function buildFolioShell(opts) {
+      const { idx, idAttr, sideClass, rubricLabel, pal, innerHtml, glossHtml } = opts;
+      const op = state.opacities[pal.key] ?? pal.defaultOpacity;
+      const veilAlpha = Math.max(0.05, Math.min(0.92, 1 - op)).toFixed(2);
+      const cropCls = (pal.key === "01" && state.cropF1) ? "crop-f1" : "";
+      const src = imgSrc(pal);
+      const glossSection = glossHtml
+        ? `<aside class="glossa"><h5>Glossa Ordinaria</h5>${glossHtml}</aside>`
+        : "";
+      const bodyWrap = glossHtml
+        ? `<div class="glossed"><div class="textus">${innerHtml}</div>${glossSection}</div>`
+        : `<div style="flex:1;display:flex;flex-direction:column;">${innerHtml}</div>`;
+
+      return `
+        <section ${idAttr ? `id="${idAttr}"` : ""} class="folio ${sideClass}" data-pal="${pal.key}">
+          <div class="pal-layer">
+            <img src="${escapeHtml(src)}" alt="" class="${cropCls}" data-pal-img="${pal.key}" onerror="this.style.display='none'" />
+            <div class="pal-veil" data-pal-veil="${pal.key}" style="background: rgba(244,236,218,${veilAlpha});"></div>
+          </div>
+          <div class="folio-frame"></div>
+          <div class="folio-inner">
+            <div class="folio-head">
+              <span class="rub">${escapeHtml(rubricLabel)}</span>
+              <span class="num">${folioTag(idx)}</span>
+            </div>
+            ${bodyWrap}
+            <div class="folio-foot">
+              <span>Giordano Bruno Center · Scriptorium Bodoni</span>
+              <span class="pal-tag" title="${escapeHtml(pal.file)}">${escapeHtml(pal.short)} · α=${Number(op).toFixed(2)} · semilla ${state.seed}</span>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function render() {
+      const mod = activeMod();
+      document.body.classList.toggle("mode-continuous", state.viewMode === "continuous");
+      document.getElementById("btnViewMode").textContent = state.viewMode === "spread" ? "Vista: Pliegos" : "Vista: Continua";
+
+      // Module selector
+      const sel = document.getElementById("moduleSel");
+      sel.innerHTML = state.modules.map(m =>
+        `<option value="${escapeHtml(m.id)}" ${m.id === mod.id ? "selected" : ""}>${escapeHtml(m.code)} — ${escapeHtml(m.title)}</option>`
+      ).join("");
+
+      const folios = [];
+      let fIdx = 0;
+
+      // ---------- Folio 1r: Portadilla ----------
+      const { total, weightSum } = calcTotal(mod);
+      folios.push({
+        idx: fIdx,
+        idAttr: "sec-portada",
+        sideClass: "opening",
+        rubricLabel: `${mod.code} · Portadilla`,
+        pal: folioForSpread(0, state.seed),
+        innerHtml: `
+          <div style="margin-top:0.6rem">
+            <div class="doc-kicker">Sistema Epistémico de Maestría · Ediciones Elzevir-Nola</div>
+            <h1 class="doc-title" contenteditable="true" data-bind="title">${escapeHtml(mod.title)}</h1>
+            <div style="color:var(--ink-soft);font-style:italic;font-size:1.02rem;margin-bottom:0.9rem" contenteditable="true" data-bind="subtitle">${escapeHtml(mod.subtitle)}</div>
+            <hr style="border:none;border-top:1px solid var(--gold);margin:0.8rem 0 1rem 0;" />
+          </div>
+          <p class="lead"><span class="dropcap">${escapeHtml((mod.openingText || "E")[0])}</span>${escapeHtml((mod.openingText || "").slice(1))}</p>
+          <div class="canon-box">
+            <div class="box-head"><span>Datos de control editorial</span><span class="badge ${bandClass(total)}">${total}% · ${bandLabel(total)}</span></div>
+            <div class="grid-2">
+              <div><label class="field-lbl">Código</label><input class="ed" data-bind="code" value="${escapeHtml(mod.code)}" /></div>
+              <div><label class="field-lbl">Semilla de rotación (pliegos)</label><input class="ed" value="${state.seed}" readonly /></div>
+            </div>
+            <label class="field-lbl">Línea / Institución</label>
+            <input class="ed" data-bind="linea" value="${escapeHtml(mod.linea)}" />
+            <label class="field-lbl">Prerrequisito de fuente</label>
+            <input class="ed" data-bind="prereq" value="${escapeHtml(mod.prereq)}" />
+            <label class="field-lbl">Ruta de salida (GitHub)</label>
+            <input class="ed" data-bind="repo" value="${escapeHtml(mod.repo)}" />
+          </div>
+          <div class="rubric-box">
+            <div class="box-head"><span>Arquitectura de tres instrumentos (flujo multipágina continuo)</span></div>
+            <ul class="clean-list">
+              <li><strong>SEM-I1 · Guía Conceptual:</strong> ${mod.i1Blocks.length} bloque(s) activos (expandible sin límite de páginas).</li>
+              <li><strong>SEM-I2 · Cuaderno de Citas y Diagnóstico:</strong> ${mod.i2Evidence.length} ficha(s) de evidencia + ${mod.i2Discrepancies.length} discrepancia(s)/contraejemplo(s).</li>
+              <li><strong>SEM-I3 · Rúbrica Maestra (0–100%):</strong> pruebas en ciego (A, B, C) + matriz analítica (${weightSum}% de peso).</li>
+            </ul>
+          </div>`,
+        glossHtml: `
+          <textarea class="ed" data-bind="openingGloss" style="min-height:200px">${escapeHtml(mod.openingGloss)}</textarea>
+          <div class="glossa-meta">
+            <div><span class="dot" style="background:var(--lapis)"></span>Canon / Definición</div>
+            <div><span class="dot" style="background:var(--malachite)"></span>Evidencia verificada</div>
+            <div><span class="dot" style="background:var(--amber)"></span>Discrepancia / D-C</div>
+            <div><span class="dot" style="background:var(--vermilion)"></span>Rúbrica / Compuerta</div>
+            <div style="margin-top:0.6rem;font-style:italic">Espacio inferior libre para anotaciones a mano tras imprimir.</div>
+          </div>`
+      });
+      fIdx++;
+
+      // ---------- SEM-I1: 1 folio per section block (uncompressed, expandable) ----------
+      mod.i1Blocks.forEach((b, bi) => {
+        const spreadIdx = Math.floor((fIdx + 1) / 2);
+        const side = fIdx % 2 === 1 ? "verso" : "recto";
+        const isLast = bi === mod.i1Blocks.length - 1;
+        folios.push({
+          idx: fIdx,
+          idAttr: bi === 0 ? "sec-i1" : "",
+          sideClass: side,
+          rubricLabel: `${mod.code} · SEM-I1 · Guía Conceptual`,
+          pal: folioForSpread(spreadIdx, state.seed),
+          innerHtml: `
+            <div class="sec-kicker">${escapeHtml(b.kicker)}</div>
+            <h2 class="sec-title" contenteditable="true" data-i1="${bi}" data-field="title">${escapeHtml(b.title)}</h2>
+            <div class="canon-box">
+              <div class="box-head">
+                <span>Marco conceptual / Canon</span>
+                ${mod.i1Blocks.length > 1 ? `<button class="btn-del" data-del-i1="${bi}" title="Eliminar este bloque">Quitar</button>` : ""}
+              </div>
+              <textarea class="ed" data-i1="${bi}" data-field="canon" style="min-height:92px">${escapeHtml(b.canon)}</textarea>
+            </div>
+            <label class="field-lbl">Desarrollo amplio, ejemplos propios y verificación de comprensión (espacio elástico)</label>
+            <textarea class="ed" data-i1="${bi}" data-field="notes" style="min-height:460px">${escapeHtml(b.notes)}</textarea>
+            ${isLast ? `<div class="add-row-bar"><button class="btn-paper" id="btnAddI1">+ Añadir nuevo folio SEM-I1</button></div>` : ""}`,
+          glossHtml: `
+            <textarea class="ed" data-i1="${bi}" data-field="gloss" style="min-height:260px">${escapeHtml(b.gloss)}</textarea>
+            <div class="glossa-meta">Glosa interlinear, dudas abiertas y flechas a fichas <strong>E-xx</strong> de SEM-I2.</div>`
+        });
+        fIdx++;
+      });
+
+      // ---------- SEM-I2: Evidencia literal (NotebookLM) ----------
+      {
+        const spreadIdx = Math.floor((fIdx + 1) / 2);
+        const side = fIdx % 2 === 1 ? "verso" : "recto";
+        const evidCards = mod.i2Evidence.map((e, ei) => `
+          <div class="evid-box">
+            <div class="box-head">
+              <span>${escapeHtml(e.id)} · Evidencia literal</span>
+              ${mod.i2Evidence.length > 1 ? `<button class="btn-del" data-del-e="${ei}">Quitar</button>` : ""}
+            </div>
+            <div class="grid-3">
+              <div><label class="field-lbl">Fuente</label><input class="ed" data-e="${ei}" data-field="fuente" value="${escapeHtml(e.fuente)}" /></div>
+              <div><label class="field-lbl">Capítulo / §</label><input class="ed" data-e="${ei}" data-field="cap" value="${escapeHtml(e.cap)}" placeholder="Ej. Cap. 6, § 6.2" /></div>
+              <div><label class="field-lbl">Página exacta</label><input class="ed" data-e="${ei}" data-field="pag" value="${escapeHtml(e.pag)}" placeholder="Ej. p. 135" /></div>
+            </div>
+            <label class="field-lbl">Cita literal exacta (extraer en NotebookLM desde el PDF)</label>
+            <textarea class="ed" data-e="${ei}" data-field="cita" style="min-height:58px" placeholder="Pegar cita literal entre comillas…">${escapeHtml(e.cita)}</textarea>
+            <label class="field-lbl">Función / qué prueba en el argumento</label>
+            <input class="ed" data-e="${ei}" data-field="glosa" value="${escapeHtml(e.glosa)}" />
+          </div>`).join("");
+
+        folios.push({
+          idx: fIdx,
+          idAttr: "sec-i2",
+          sideClass: side,
+          rubricLabel: `${mod.code} · SEM-I2 · Cuaderno de Citas`,
+          pal: folioForSpread(spreadIdx, state.seed),
+          innerHtml: `
+            <div class="sec-kicker">SEM-I2 · Anclaje Primario (NotebookLM)</div>
+            <h2 class="sec-title">Fichas de evidencia literal (E-xx)</h2>
+            <p style="font-size:0.86rem;color:var(--ink-soft);margin:0 0 0.5rem 0;">Ninguna cita se rellena de memoria. Extrae cada pasaje directamente desde el PDF primario, contrasta el número de página y pégalo aquí.</p>
+            ${evidCards}
+            <div class="add-row-bar"><button class="btn-paper" id="btnAddE">+ Añadir ficha E-xx</button></div>`,
+          glossHtml: `
+            <div class="glossa-meta" style="margin-top:0">
+              <p><strong>Protocolo NotebookLM:</strong></p>
+              <p>1. Sube solo el PDF primario.</p>
+              <p>2. Pide una ficha E-xx por vez con texto literal, capítulo y página exacta.</p>
+              <p>3. Contrasta la página real antes de marcar la Compuerta 2→3.</p>
+            </div>`
+        });
+        fIdx++;
+      }
+
+      // ---------- SEM-I2: Discrepancias, Contraejemplos y Compuerta 2→3 ----------
+      {
+        const spreadIdx = Math.floor((fIdx + 1) / 2);
+        const side = fIdx % 2 === 1 ? "verso" : "recto";
+        const discCards = mod.i2Discrepancies.map((d, di) => `
+          <div class="disc-box">
+            <div class="box-head">
+              <span>${escapeHtml(d.id)} · ${escapeHtml(d.tipo)}</span>
+              ${mod.i2Discrepancies.length > 1 ? `<button class="btn-del" data-del-d="${di}">Quitar</button>` : ""}
+            </div>
+            <div class="grid-2">
+              <div><label class="field-lbl">Tipo</label><input class="ed" data-d="${di}" data-field="tipo" value="${escapeHtml(d.tipo)}" /></div>
+              <div><label class="field-lbl">Ref. ficha</label><input class="ed" data-d="${di}" data-field="ref" value="${escapeHtml(d.ref)}" /></div>
+            </div>
+            <label class="field-lbl">Análisis de la tensión, objeción o caso límite</label>
+            <textarea class="ed" data-d="${di}" data-field="nota" style="min-height:95px">${escapeHtml(d.nota)}</textarea>
+          </div>`).join("");
+
+        const checks = mod.gate23.map((g, gi) => `
+          <label class="checklist-row">
+            <input type="checkbox" data-gate="${gi}" ${g.done ? "checked" : ""} />
+            <span>${escapeHtml(g.text)}</span>
+          </label>`).join("");
+        const allGate = mod.gate23.every(g => g.done);
+
+        folios.push({
+          idx: fIdx,
+          idAttr: "",
+          sideClass: side,
+          rubricLabel: `${mod.code} · SEM-I2 · Diagnóstico y Compuerta`,
+          pal: folioForSpread(spreadIdx, state.seed),
+          innerHtml: `
+            <div class="sec-kicker">SEM-I2 · Contraste Crítico</div>
+            <h2 class="sec-title">Discrepancias, contraejemplos (D/C) y Compuerta 2→3</h2>
+            ${discCards}
+            <div class="add-row-bar"><button class="btn-paper" id="btnAddD">+ Añadir entrada D/C</button></div>
+            <div class="rubric-box" style="margin-top:1.1rem">
+              <div class="box-head">
+                <span>Compuerta 2 → 3 (autorización para abrir SEM-I3)</span>
+                <span class="badge ${allGate ? "b-green" : "b-red"}">${allGate ? "Abierta" : "Cerrada"}</span>
+              </div>
+              ${checks}
+            </div>`,
+          glossHtml: `
+            <div class="glossa-meta" style="margin-top:0">
+              <p><strong>Por qué D/C es obligatorio:</strong></p>
+              <p>Un cuaderno que solo confirma lo que el autor afirma no entrena criterio. Registra aquí qué se rompe, qué no está probado o qué objeción externa aún no tiene respuesta.</p>
+            </div>`
+        });
+        fIdx++;
+      }
+
+      // ---------- SEM-I3 (Parte I): Controles de Dominio en Ciego (A, B, C) ----------
+      {
+        const spreadIdx = Math.floor((fIdx + 1) / 2);
+        const side = fIdx % 2 === 1 ? "verso" : "recto";
+        folios.push({
+          idx: fIdx,
+          idAttr: "sec-i3",
+          sideClass: side,
+          rubricLabel: `${mod.code} · SEM-I3 · Prueba en Ciego`,
+          pal: folioForSpread(spreadIdx, state.seed),
+          innerHtml: `
+            <div class="sec-kicker">SEM-I3 · Instrumento de Evaluación (sin apuntes)</div>
+            <h2 class="sec-title">I. Controles de dominio en ciego (Bloques A, B y C)</h2>
+            <div class="rubric-box">
+              <div class="box-head"><span>Bloque A · Reconstrucción conceptual propia</span></div>
+              <label class="field-lbl">Reconstruye 3–4 mecanismos nucleares con un ejemplo nuevo que no aparezca en SEM-I1 ni en el libro:</label>
+              <textarea class="ed" data-i3="bloqueA" style="min-height:175px">${escapeHtml(mod.i3Blocks.bloqueA)}</textarea>
+            </div>
+            <div class="rubric-box">
+              <div class="box-head"><span>Bloque B · Cuestionario cortafuegos (casos trampa)</span></div>
+              <label class="field-lbl">Resuelve las condiciones de validez, inversiones y casos borde sin consultar el texto:</label>
+              <textarea class="ed" data-i3="bloqueB" style="min-height:165px">${escapeHtml(mod.i3Blocks.bloqueB)}</textarea>
+            </div>
+            <div class="canon-box">
+              <div class="box-head"><span>Bloque C · Ejecución formal / análisis aplicado</span></div>
+              <label class="field-lbl">Disección discursiva completa o derivación matemática paso a paso con unidades, dominio y límites explícitos:</label>
+              <textarea class="ed" data-i3="bloqueC" style="min-height:205px">${escapeHtml(mod.i3Blocks.bloqueC)}</textarea>
+            </div>`,
+          glossHtml: `
+            <textarea class="ed" data-i3="glossA" style="min-height:220px">${escapeHtml(mod.i3Blocks.glossA)}</textarea>
+            <div class="glossa-meta">Anota al margen el tiempo real empleado y el punto exacto donde tuviste que detenerte.</div>`
+        });
+        fIdx++;
+      }
+
+      // ---------- SEM-I3 (Parte II): Matriz Ponderada (100%) + Colofón ----------
+      {
+        const spreadIdx = Math.floor((fIdx + 1) / 2);
+        const side = fIdx % 2 === 1 ? "verso" : "recto";
+        const rows = mod.rubric.map((r, ri) => `
+          <tr>
+            <td><strong>${escapeHtml(r.crit)}</strong></td>
+            <td style="text-align:center"><strong>${r.peso}%</strong></td>
+            <td>${escapeHtml(r.b0)}</td>
+            <td>${escapeHtml(r.b1)}</td>
+            <td>${escapeHtml(r.b2)}</td>
+            <td class="col-100">${escapeHtml(r.b3)}</td>
+            <td style="text-align:center"><input class="score-in" type="number" min="0" max="100" step="1" data-rub="${ri}" value="${r.score}" /></td>
+          </tr>`).join("");
+
+        folios.push({
+          idx: fIdx,
+          idAttr: "sec-colofon",
+          sideClass: side,
+          rubricLabel: `${mod.code} · SEM-I3 · Rúbrica y Colofón`,
+          pal: folioForSpread(spreadIdx, state.seed),
+          innerHtml: `
+            <div class="sec-kicker">SEM-I3 · Calificación Ponderada</div>
+            <h2 class="sec-title">II. Matriz analítica (peso total = ${weightSum}%)</h2>
+            <table class="rubric-tbl">
+              <thead>
+                <tr>
+                  <th style="width:18%">Criterio</th>
+                  <th style="width:7%">Peso</th>
+                  <th>0–49%</th>
+                  <th>50–79%</th>
+                  <th>80–99%</th>
+                  <th>100%</th>
+                  <th style="width:9%">Nota %</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+
+            <div class="disc-box" style="margin-top:0.85rem">
+              <div class="box-head"><span>III. Registro de correcciones y ataque del escéptico</span></div>
+              <label class="field-lbl">Ítems por debajo de 100% a rehacer:</label>
+              <textarea class="ed" data-i3="correcciones" style="min-height:66px">${escapeHtml(mod.i3Blocks.correcciones)}</textarea>
+              <label class="field-lbl">Contraejemplo u objeción más dura detectada:</label>
+              <textarea class="ed" data-i3="ataque" style="min-height:66px">${escapeHtml(mod.i3Blocks.ataque)}</textarea>
+              <label class="field-lbl">Ajuste verificado que cierra la brecha:</label>
+              <textarea class="ed" data-i3="ajuste" style="min-height:66px">${escapeHtml(mod.i3Blocks.ajuste)}</textarea>
+            </div>
+
+            <div style="margin-top:auto;padding-top:0.9rem;border-top:1px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:1rem;">
+              <div style="flex:1">
+                <div style="font-variant:small-caps;color:var(--lapis);font-weight:700;font-size:0.9rem;margin-bottom:0.3rem">Colofón de cierre</div>
+                <div class="grid-2">
+                  <div><label class="field-lbl">Fecha de cierre</label><input class="ed" data-bind="fecha" value="${escapeHtml(mod.fecha)}" placeholder="AAAA-MM-DD" /></div>
+                  <div><label class="field-lbl">Intentos</label><input class="ed" data-bind="intentos" value="${escapeHtml(mod.intentos)}" /></div>
+                </div>
+                <div style="font-size:0.78rem;color:var(--ink-soft);margin-top:0.4rem">Salida editorial: <code>${escapeHtml(mod.repo)}</code></div>
+              </div>
+              <div class="colophon-seal" id="sealBox">
+                <div class="pct" id="sealPct">${total}%</div>
+                <div class="lbl" id="sealLbl">${escapeHtml(bandLabel(total))}</div>
+              </div>
+            </div>`,
+          glossHtml: `
+            <div class="glossa-meta" style="margin-top:0">
+              <p><span class="badge b-red">0–49%</span> Rehacer desde I1.</p>
+              <p><span class="badge b-amber">50–79%</span> Corregir laguna.</p>
+              <p><span class="badge b-green">80–99%</span> Pulir matiz.</p>
+              <p><span class="badge b-gold">100%</span> Listo para producción.</p>
+              <p style="margin-top:0.9rem;font-style:italic">Ningún bloque pasa a paper, código o exposición pública por debajo de 100%.</p>
+            </div>`
+        });
+        fIdx++;
+      }
+
+      // Group folios into spreads: [0] opening single, then [1,2], [3,4], ...
+      const codex = document.getElementById("codex");
+      let html = `<div class="spread single-opening">${buildFolioShell(folios[0])}</div>`;
+      for (let i = 1; i < folios.length; i += 2) {
+        const pair = folios.slice(i, i + 2);
+        html += `<div class="spread">${pair.map(buildFolioShell).join("")}</div>`;
+      }
+      codex.innerHTML = html;
+
+      bindDynamicEvents();
+      renderOpacityControls();
+    }
+
+    function renderOpacityControls() {
+      const box = document.getElementById("opacityControls");
+      box.innerHTML = PALIMPSESTOS.map(p => {
+        const val = state.opacities[p.key] ?? p.defaultOpacity;
+        return `
+          <div class="slider-row">
+            <span>${escapeHtml(p.short)}</span>
+            <input type="range" min="0.04" max="0.65" step="0.01" value="${val}" data-op="${p.key}" />
+            <span class="val" id="opVal-${p.key}">${Number(val).toFixed(2)}</span>
+          </div>`;
+      }).join("");
+
+      box.querySelectorAll("[data-op]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const k = inp.getAttribute("data-op");
+          const v = Number(inp.value);
+          state.opacities[k] = v;
+          document.getElementById("opVal-" + k).textContent = v.toFixed(2);
+          const veilAlpha = Math.max(0.05, Math.min(0.92, 1 - v)).toFixed(2);
+          document.querySelectorAll(`[data-pal-veil="${k}"]`).forEach(el => {
+            el.style.background = `rgba(244,236,218,${veilAlpha})`;
+          });
+          document.querySelectorAll(`[data-pal="${k}"] .pal-tag`).forEach(el => {
+            el.textContent = el.textContent.replace(/α=[0-9.]+/, `α=${v.toFixed(2)}`);
+          });
+          scheduleSave();
+        });
+      });
+    }
+
+    function bindDynamicEvents() {
+      const mod = activeMod();
+
+      document.querySelectorAll("[data-bind]").forEach(el => {
+        const k = el.getAttribute("data-bind");
+        el.addEventListener("input", () => {
+          mod[k] = el.tagName === "INPUT" || el.tagName === "TEXTAREA" ? el.value : el.innerText;
+          scheduleSave();
+        });
+      });
+
+      document.querySelectorAll("[data-i1]").forEach(el => {
+        const i = Number(el.getAttribute("data-i1"));
+        const f = el.getAttribute("data-field");
+        el.addEventListener("input", () => {
+          mod.i1Blocks[i][f] = el.tagName === "TEXTAREA" || el.tagName === "INPUT" ? el.value : el.innerText;
+          scheduleSave();
+        });
+      });
+
+      document.querySelectorAll("[data-e]").forEach(el => {
+        const i = Number(el.getAttribute("data-e"));
+        const f = el.getAttribute("data-field");
+        el.addEventListener("input", () => {
+          mod.i2Evidence[i][f] = el.value;
+          scheduleSave();
+        });
+      });
+
+      document.querySelectorAll("[data-d]").forEach(el => {
+        const i = Number(el.getAttribute("data-d"));
+        const f = el.getAttribute("data-field");
+        el.addEventListener("input", () => {
+          mod.i2Discrepancies[i][f] = el.value;
+          scheduleSave();
+        });
+      });
+
+      document.querySelectorAll("[data-gate]").forEach(el => {
+        const i = Number(el.getAttribute("data-gate"));
+        el.addEventListener("change", () => {
+          mod.gate23[i].done = el.checked;
+          scheduleSave();
+          render();
+        });
+      });
+
+      document.querySelectorAll("[data-i3]").forEach(el => {
+        const f = el.getAttribute("data-i3");
+        el.addEventListener("input", () => {
+          mod.i3Blocks[f] = el.value;
+          scheduleSave();
+        });
+      });
+
+      document.querySelectorAll("[data-rub]").forEach(el => {
+        const i = Number(el.getAttribute("data-rub"));
+        el.addEventListener("input", () => {
+          mod.rubric[i].score = Math.max(0, Math.min(100, Number(el.value) || 0));
+          const { total } = calcTotal(mod);
+          const pctEl = document.getElementById("sealPct");
+          const lblEl = document.getElementById("sealLbl");
+          if (pctEl) pctEl.textContent = total + "%";
+          if (lblEl) lblEl.textContent = bandLabel(total);
+          scheduleSave();
+        });
+      });
+
+      const addI1 = document.getElementById("btnAddI1");
+      if (addI1) addI1.addEventListener("click", () => {
+        const n = mod.i1Blocks.length + 1;
+        mod.i1Blocks.push({
+          id: "i1-" + Date.now(),
+          kicker: `SEM-I1 · Expansión`,
+          title: `§ ${n}. Nuevo bloque conceptual`,
+          canon: "",
+          gloss: "",
+          notes: ""
+        });
+        scheduleSave();
+        render();
+      });
+
+      document.querySelectorAll("[data-del-i1]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const i = Number(btn.getAttribute("data-del-i1"));
+          mod.i1Blocks.splice(i, 1);
+          scheduleSave();
+          render();
+        });
+      });
+
+      const addE = document.getElementById("btnAddE");
+      if (addE) addE.addEventListener("click", () => {
+        const n = String(mod.i2Evidence.length + 1).padStart(2, "0");
+        mod.i2Evidence.push({ id: `E-${n}`, fuente: "", cap: "", pag: "", cita: "", glosa: "" });
+        scheduleSave();
+        render();
+      });
+
+      document.querySelectorAll("[data-del-e]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          mod.i2Evidence.splice(Number(btn.getAttribute("data-del-e")), 1);
+          scheduleSave();
+          render();
+        });
+      });
+
+      const addD = document.getElementById("btnAddD");
+      if (addD) addD.addEventListener("click", () => {
+        const n = String(mod.i2Discrepancies.length + 1).padStart(2, "0");
+        mod.i2Discrepancies.push({ id: `D-${n}`, tipo: "Discrepancia / Contraejemplo", ref: "", nota: "" });
+        scheduleSave();
+        render();
+      });
+
+      document.querySelectorAll("[data-del-d]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          mod.i2Discrepancies.splice(Number(btn.getAttribute("data-del-d")), 1);
+          scheduleSave();
+          render();
+        });
+      });
+    }
+
+    /* =====================================================================
+       TOPBAR & DRAWER CONTROLS
+       ===================================================================== */
+    document.getElementById("moduleSel").addEventListener("change", e => {
+      state.activeModuleId = e.target.value;
+      scheduleSave();
+      render();
+    });
+
+    document.getElementById("btnDrawer").addEventListener("click", () => {
+      document.getElementById("drawer").classList.toggle("open");
+    });
+
+    document.getElementById("btnViewMode").addEventListener("click", () => {
+      state.viewMode = state.viewMode === "spread" ? "continuous" : "spread";
+      scheduleSave();
+      render();
+    });
+
+    document.getElementById("btnPrint").addEventListener("click", () => {
+      window.print();
+    });
+
+    const seedInput = document.getElementById("seedInput");
+    seedInput.value = state.seed;
+    document.getElementById("btnApplySeed").addEventListener("click", () => {
+      state.seed = parseInt(seedInput.value, 10) || 1600;
+      scheduleSave();
+      render();
+    });
+    document.getElementById("btnRandSeed").addEventListener("click", () => {
+      state.seed = Math.floor(1000 + Math.random() * 8999);
+      seedInput.value = state.seed;
+      scheduleSave();
+      render();
+    });
+
+    const chkCrop = document.getElementById("chkCropF1");
+    chkCrop.checked = !!state.cropF1;
+    chkCrop.addEventListener("change", () => {
+      state.cropF1 = chkCrop.checked;
+      document.querySelectorAll('[data-pal-img="01"]').forEach(img => {
+        img.classList.toggle("crop-f1", state.cropF1);
+      });
+      scheduleSave();
+    });
+
+    document.getElementById("btnNewMod").addEventListener("click", () => {
+      const m = createMathTemplateModule();
+      const idx = state.modules.length + 1;
+      m.id = "mod-custom-" + Date.now();
+      m.code = `SEM · NODO-${String(idx).padStart(2, "0")}`;
+      m.title = `Nuevo Módulo ${idx}`;
+      state.modules.push(m);
+      state.activeModuleId = m.id;
+      scheduleSave();
+      render();
+    });
+
+    document.getElementById("btnResetMod").addEventListener("click", () => {
+      if (!confirm("¿Restaurar los módulos base de fábrica? (Se perderán los cambios locales no exportados.)")) return;
+      state = defaultState();
+      seedInput.value = state.seed;
+      scheduleSave();
+      render();
+    });
+
+    // Local PNG loader (match by prefix 01_, 02_, 03_, 04_)
+    document.getElementById("localPngs").addEventListener("change", e => {
+      const files = Array.from(e.target.files || []);
+      let matched = 0;
+      files.forEach(f => {
+        const pal = PALIMPSESTOS.find(p => f.name.startsWith(p.key + "_"));
+        if (pal) {
+          if (localOverrides[pal.key]) URL.revokeObjectURL(localOverrides[pal.key]);
+          localOverrides[pal.key] = URL.createObjectURL(f);
+          matched++;
+        }
+      });
+      if (matched > 0) render();
+      alert(`Cargados ${matched} palimpsesto(s) local(es) en memoria.`);
+    });
+
+    // Export / Import JSON
+    document.getElementById("btnExportJson").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `sem_scriptorium_semilla_${state.seed}.json`;
+      a.click();
+    });
+
+    document.getElementById("importJson").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.modules && parsed.modules.length) {
+            state = Object.assign(defaultState(), parsed);
+            seedInput.value = state.seed;
+            scheduleSave();
+            render();
+          }
+        } catch {
+          alert("El archivo JSON no es válido.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // Export active module as Markdown
+    document.getElementById("btnExportMd").addEventListener("click", () => {
+      const m = activeMod();
+      const { total } = calcTotal(m);
+      const lines = [
+        `# ${m.code} — ${m.title}`,
+        `*${m.subtitle}*`,
+        `- **Línea:** ${m.linea}`,
+        `- **Semilla de pliegos:** ${state.seed}`,
+        `- **Puntaje actual:** ${total}% (${bandLabel(total)})`,
+        `- **Ruta GitHub:** ${m.repo}`,
+        "",
+        "## SEM-I1 · Guía de Estudio Conceptual"
+      ];
+      m.i1Blocks.forEach(b => {
+        lines.push(`\n### ${b.title}\n> ${b.canon}\n\n${b.notes}\n\n*Glosa:* ${b.gloss}`);
+      });
+      lines.push("\n## SEM-I2 · Cuaderno de Citas y Diagnóstico");
+      m.i2Evidence.forEach(e => {
+        lines.push(`- **${e.id}** (${e.fuente}, ${e.cap}, ${e.pag}): "${e.cita}" — *${e.glosa}*`);
+      });
+      m.i2Discrepancies.forEach(d => {
+        lines.push(`- **${d.id} [${d.tipo}] (${d.ref}):** ${d.nota}`);
+      });
+      lines.push("\n## SEM-I3 · Rúbrica Maestra");
+      lines.push(`### Bloque A\n${m.i3Blocks.bloqueA}\n\n### Bloque B\n${m.i3Blocks.bloqueB}\n\n### Bloque C\n${m.i3Blocks.bloqueC}`);
+      lines.push("\n| Criterio | Peso | Nota % |\n| :--- | :---: | :---: |");
+      m.rubric.forEach(r => lines.push(`| ${r.crit} | ${r.peso}% | ${r.score}% |`));
+      lines.push(`\n**Total ponderado:** ${total}%`);
+      const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `${m.id}.md`;
+      a.click();
+    });
+
+      <h2>1. Introducción</h2>
+
+      <h3>1.1. Genealogía bélica de la ingeniería acústica y el secuestro subjetivo</h3>
+      <p>Antes de convertirse en un oficio asociado a la industria musical o al entretenimiento audiovisual, la manipulación deliberada del sonido nació como una disciplina táctica vinculada a la guerra. Desde los instrumentos de viento metálicos empleados en la antigüedad para proyectar superioridad numérica y fracturar la cohesión enemiga, hasta las sirenas <em>Jericho-Trompete</em> acopladas al tren de aterrizaje de los bombarderos en picado Junkers Ju 87 (<em>Stuka</em>) durante la Segunda Guerra Mundial, la ingeniería acústica primigenia persiguió un objetivo estrictamente físico y operativo: alterar el sistema nervioso del adversario mediante presión sonora, frecuencia y direccionalidad.</p>
+      <p>Con la profesionalización del entretenimiento en tiempos de paz, la práctica acústica quedó progresivamente subsumida bajo las exigencias de la música comercial y la narrativa audiovisual. Ese desplazamiento produjo una fractura epistemológica: mientras los ingenieros continuaron trabajando con leyes de propagación de ondas, impedancia y respuesta polar, la crítica cinematográfica secuestró el discurso sobre el sonido y lo confinó a la metáfora subjetiva.</p>
+
+      <h3>1.2. El problema: traducir la percepción estética en variables físicas</h3>
+      <p>El método científico exige someter las hipótesis sobre un fenómeno a verificación mediante observables cuantificables. Si bien la vivencia íntima de un espectador es subjetiva, el estímulo físico que desencadena una reacción fisiológica de alerta es completamente medible. La diferencia entre registrar una voz con un micrófono de solapa (<em>lavalier</em>) a pocos centímetros de la fuente y hacerlo con un arreglo multipunto aéreo (<em>boom</em>) a varios metros no es una cuestión de gusto, sino de física de recintos: el primero maximiza el sonido directo y amplifica artificialmente los graves por efecto de proximidad; el segundo permite que la onda recorra el aire e integre las reflexiones tempranas, modificando la relación directo-reverberante (D/R).</p>
+
+      <h3>1.3. Justificación de <em>Dunkirk</em> (2017) como laboratorio acústico</h3>
+      <ol>
+        <li><strong>Limpieza del conjunto de datos:</strong> <em>Dunkirk</em> reduce el habla humana al mínimo funcional, permitiendo analizar secuencias extensas dominadas por eventos físicos, transitorios y estructuras rítmicas.</li>
+        <li><strong>Continuidad histórica con la guerra acústica:</strong> El enemigo rara vez aparece en cuadro; su presencia se impone a través del sonido (disparos, bombardeos y sirenas de picado).</li>
+        <li><strong>Heterogeneidad de medios físicos:</strong> El diseño sonoro de Richard King articula registros reales en espacios abiertos, cabinas aéreas y propagación subacuática capturada mediante hidrófonos.</li>
+      </ol>
+
+      <h3>1.4. Pregunta de investigación, hipótesis y objetivos</h3>
+      <p>Este trabajo responde a una pregunta central: <strong>¿mediante qué variables acústicas cuantificables construye <em>Dunkirk</em> (2017) su arquitectura de tensión física y cómo pueden abstraerse dichos principios en un modelo técnico replicable?</strong></p>
+      <ol>
+        <li><strong>Caracterizar la ilusión psicoacústica continua:</strong> Medir en el dominio tiempo-frecuencia el tono de Shepard-Risset y su sincronización con el pulso mecánico constante.</li>
+        <li><strong>Cuantificar el rango dinámico real:</strong> Calcular la envolvente RMS y el factor de cresta entre pisos de silencio ambiental y transitorios no comprimidos.</li>
+        <li><strong>Evaluar la espacialidad y el medio de propagación:</strong> Contrastar la distribución espectral (incluyendo energía por debajo de 60 Hz) entre capturas aéreas y subacuáticas.</li>
+        <li><strong>Derivar un protocolo técnico aplicable:</strong> Traducir las relaciones empíricas en lineamientos para un sistema propio de captura y procesamiento acústico de espectro extendido.</li>
+      </ol>
+    </main>
+
+    <footer class="mono">
+      &copy; 2026 GIORDANO BRUNO CENTER FOR STRATEGIC STUDIES &middot; PER ASPERA AD ASTRA
+    </footer>
+  </div>
+    render();
+  </script>
+</body>
+</html>
