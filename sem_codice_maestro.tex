@@ -1,0 +1,227 @@
+% !TEX program = lualatex
+% ======================================================================
+% SCRIPTORIUM BODONI — SISTEMA EPISTÉMICO DE MAESTRÍA (SEM)
+% Códice multipágina continuo (twoside: verso/recto) con rotación por
+% pliegos de semilla fija y velo de pergamino sobre los 4 palimpsestos.
+% Compilar DOS veces con: lualatex sem_codice_maestro.tex
+% ======================================================================
+\documentclass[10pt,letterpaper,twoside,openany]{book}
+
+% -------- Parámetros rápidos de edición --------
+\newcommand{\SemSeed}{1600}            % Cambia este entero para otra rotación de pliegos
+\newcommand{\OpaUno}{0.22}             % 01 · Decretum Gratiani
+\newcommand{\OpaDos}{0.16}             % 02 · Poema astronómico (Helice/Cynosura)
+\newcommand{\OpaTres}{0.11}            % 03 · Regiomontano (Disputationes)
+\newcommand{\OpaCuatro}{0.30}          % 04 · Sacrobosco (Sphaera)
+
+% -------- Motor, idioma y tipografía --------
+\usepackage{fontspec}
+\IfFontExistsTF{EB Garamond}{%
+  \setmainfont{EB Garamond}[Ligatures=TeX]
+}{%
+  \setmainfont{Latin Modern Roman}[Ligatures=TeX]
+}
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{luacode}
+
+% -------- Geometría twoside (Glossa Ordinaria en el margen exterior) --------
+\usepackage[
+  letterpaper,
+  top=2.0cm,
+  bottom=2.0cm,
+  inner=1.75cm,
+  outer=5.15cm,
+  marginparsep=0.55cm,
+  marginparwidth=3.25cm,
+  headheight=14pt
+]{geometry}
+
+% -------- Paleta sobria de códice --------
+\usepackage[table]{xcolor}
+\definecolor{vitela}{HTML}{F4ECDA}
+\definecolor{vitelaOsc}{HTML}{ECE2CC}
+\definecolor{tinta}{HTML}{1E1A16}
+\definecolor{lapislazuli}{HTML}{1B365D}
+\definecolor{bermellon}{HTML}{7D1F1B}
+\definecolor{oro}{HTML}{9A7319}
+\definecolor{oroClaro}{HTML}{EFE2BE}
+\definecolor{malaquita}{HTML}{264D3B}
+\definecolor{ambar}{HTML}{8D4918}
+
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{eso-pic}
+\usepackage{lettrine}
+\usepackage{marginnote}
+\usepackage{booktabs,tabularx,longtable,array}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr}
+
+\color{tinta}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{oro}
+\renewcommand*{\marginfont}{\footnotesize\raggedright\color{tinta}}
+
+% -------- Motor Lua: rotación determinista por pliego (verso/recto) --------
+\begin{luacode*}
+  sem_palimpsestos = {
+    { key = "01", label = "01 Decretum",     file = "palimpsestos/01_default_2_palimpsesto.png" },
+    { key = "02", label = "02 Helice",       file = "palimpsestos/02_item_4152983_JP2_2906d473954403fcb308086_palimpsesto.png" },
+    { key = "03", label = "03 Regiomontano", file = "palimpsestos/03_Joannis_de_Monteregio_Disputationes_cont_palimpsesto.png" },
+    { key = "04", label = "04 Sphaera",      file = "palimpsestos/04_Joannis_de_Sacro_Bosco_Sphaera__Regiomon_palimpsesto.png" },
+  }
+
+  function sem_pick_folio(page, seed)
+    -- Página 1 (f. 1r) siempre abre con 04 · Sphaera
+    if page <= 1 then
+      return 4
+    end
+    local spread = math.floor(page / 2)
+    -- Mezcla multiplicativa segura en Lua 5.1-5.4 (sin operadores bit a bit)
+    local x = (seed * 73856093 + spread * 19349663 + 83492791) % 2147483647
+    x = (x * 48271) % 2147483647
+    local x2 = (math.floor(x / 131) + spread * 31337 + seed) % 2147483647
+    x2 = (x2 * 16807) % 2147483647
+    return (math.floor(x2 / 65536) % #sem_palimpsestos) + 1
+  end
+
+  function sem_emit_path(idx)
+    tex.sprint(-2, sem_palimpsestos[idx].file)
+  end
+
+  function sem_emit_label(idx)
+    tex.sprint(-2, sem_palimpsestos[idx].label)
+  end
+\end{luacode*}
+
+\newcommand{\SemPalIdx}{\directlua{tex.sprint(sem_pick_folio(\the\value{page},\SemSeed))}}
+\newcommand{\SemPalPath}[1]{\directlua{sem_emit_path(#1)}}
+\newcommand{\SemPalLabel}[1]{\directlua{sem_emit_label(#1)}}
+\newcommand{\SemPalOpa}[1]{%
+  \ifcase#1 0\or\OpaUno\or\OpaDos\or\OpaTres\or\OpaCuatro\fi
+}
+
+% -------- Fondo vitela + palimpsesto + filete + divisor de glosa --------
+\AddToShipoutPictureBG{%
+  \edef\curIdx{\SemPalIdx}%
+  \edef\curPath{\SemPalPath{\curIdx}}%
+  \edef\curOpa{\SemPalOpa{\curIdx}}%
+  \begin{tikzpicture}[remember picture, overlay]
+    % Base pergamino
+    \fill[vitela] (current page.south west) rectangle (current page.north east);
+    % Imagen palimpsesto con velo automático (sin recortar ni editar PNG)
+    \IfFileExists{\curPath}{%
+      \begin{scope}
+        \clip (current page.south west) rectangle (current page.north east);
+        \ifnum\curIdx=1\relax
+          % Folio 01: escalado leve anclado arriba para ocultar la franja de catálogo
+          \node[anchor=north, inner sep=0pt, opacity=\curOpa]
+            at (current page.north)
+            {\includegraphics[width=1.02\paperwidth, height=1.15\paperheight, keepaspectratio=false]{\curPath}};
+        \else
+          \node[anchor=center, inner sep=0pt, opacity=\curOpa]
+            at (current page.center)
+            {\includegraphics[width=\paperwidth, height=\paperheight, keepaspectratio=false]{\curPath}};
+        \fi
+      \end{scope}
+    }{}
+    % Filete sobrio de caja de página
+    \draw[oro!70, line width=0.8pt]
+      ($(current page.north west)+(0.75cm,-0.75cm)$)
+      rectangle ($(current page.south east)+(-0.75cm,0.75cm)$);
+    \draw[bermellon!55, line width=0.35pt]
+      ($(current page.north west)+(0.86cm,-0.86cm)$)
+      rectangle ($(current page.south east)+(-0.86cm,0.86cm)$);
+    % Divisor vertical espejado entre Textus y Glossa Ordinaria
+    \ifodd\value{page}
+      \draw[oro!65, line width=0.5pt, densely dashed]
+        ($(current page.north east)+(-4.85cm,-1.80cm)$)
+        -- ($(current page.south east)+(-4.85cm,1.70cm)$);
+    \else
+      \draw[oro!65, line width=0.5pt, densely dashed]
+        ($(current page.north west)+(4.85cm,-1.80cm)$)
+        -- ($(current page.south west)+(4.85cm,1.70cm)$);
+    \fi
+  \end{tikzpicture}%
+}
+
+% -------- Encabezado y pie rubricados (recto/verso) --------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[RO,LE]{\small\scshape\textcolor{lapislazuli}{f.\ \thepage\ifodd\value{page}r\else v\fi}}
+\fancyhead[LO,RE]{\small\scshape\textcolor{bermellon}{\SemCodigoUnidad\ $\cdot$ Scriptorium Bodoni}}
+\fancyfoot[LO,RE]{\scriptsize\textcolor{tinta!65}{Giordano Bruno Center $\cdot$ Ediciones Elzevir-Nola}}
+\fancyfoot[RO,LE]{\scriptsize\textcolor{tinta!65}{\SemPalLabel{\SemPalIdx}\ $\cdot$ Semilla \SemSeed}}
+
+% -------- Macros epistemológicas --------
+\newcommand{\SemCodigoUnidad}{SEM}
+\newcommand{\capitular}[2]{%
+  \lettrine[lines=3, findent=6pt, nindent=0pt, lraise=0.04]{%
+    \setlength{\fboxsep}{2.4pt}\setlength{\fboxrule}{0.7pt}%
+    \fcolorbox{oro}{lapislazuli}{\textcolor{oroClaro}{\bfseries #1}}%
+  }{\textsc{\textcolor{bermellon}{#2}}}%
+}
+\newcommand{\glosaM}[2]{\overset{\text{\scriptsize\color{lapislazuli}\itshape #2}}{#1}}
+\newcommand{\glosaT}[2]{$\overset{\text{\scriptsize\color{lapislazuli}\itshape #2}}{\text{#1}}$}
+\newcommand{\etiqueta}[2]{%
+  \tcbox[on line, boxsep=1pt, left=3.5pt, right=3.5pt, top=1pt, bottom=1pt,
+    colback=#1!12, colframe=#1, boxrule=0.5pt, arc=1pt,
+    fontupper=\scriptsize\bfseries\color{#1}]{#2}%
+}
+\newcommand{\glossa}[1]{\marginnote{\textcolor{bermellon}{\bfseries\scshape Glossa Ordinaria}\\[2pt]\textcolor{oro}{\rule{\linewidth}{0.4pt}}\\[3pt]#1}}
+
+\newtcolorbox{cajaCanon}[1]{
+  enhanced, breakable, colback=vitela!72, colframe=lapislazuli,
+  colbacktitle=lapislazuli, coltitle=oroClaro, fonttitle=\scshape\bfseries\small,
+  title={#1}, boxrule=0.6pt, leftrule=2.6pt, arc=0pt,
+  before skip=7pt, after skip=7pt, opacityback=0.82
+}
+\newtcolorbox{cajaRubrica}[1]{
+  enhanced, breakable, colback=vitela!72, colframe=bermellon,
+  colbacktitle=bermellon, coltitle=vitela, fonttitle=\scshape\bfseries\small,
+  title={#1}, boxrule=0.6pt, leftrule=2.6pt, arc=0pt,
+  before skip=7pt, after skip=7pt, opacityback=0.82
+}
+\newtcolorbox{cajaEvidencia}[1]{
+  enhanced, breakable, colback=vitela!76, colframe=malaquita,
+  colbacktitle=malaquita, coltitle=vitela, fonttitle=\scshape\bfseries\small,
+  title={#1}, boxrule=0.6pt, leftrule=2.6pt, arc=0pt,
+  before skip=6pt, after skip=6pt, opacityback=0.84
+}
+\newtcolorbox{cajaDiscrepancia}[1]{
+  enhanced, breakable, colback=vitela!76, colframe=ambar,
+  colbacktitle=ambar, coltitle=vitela, fonttitle=\scshape\bfseries\small,
+  title={#1}, boxrule=0.6pt, leftrule=2.6pt, arc=0pt,
+  before skip=6pt, after skip=6pt, opacityback=0.84
+}
+\newcommand{\selloCierre}[2]{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    \draw[oro, line width=1.1pt, fill=vitelaOsc] (0,0) circle (0.95cm);
+    \draw[bermellon, line width=0.5pt, dashed] (0,0) circle (0.80cm);
+    \node[align=center, font=\scriptsize\bfseries\color{lapislazuli}] at (0,0.12) {#1};
+    \node[align=center, font=\tiny\scshape\color{bermellon}] at (0,-0.22) {#2};
+  \end{tikzpicture}%
+}
+\newcommand{\renglones}[1]{%
+  \par\vspace{3pt}%
+  \foreach \n in {1,...,#1}{\noindent\textcolor{tinta!32}{\rule{\linewidth}{0.4pt}}\par\vspace{9pt}}%
+}
+
+% ======================================================================
+% CUERPO — activa un módulo a la vez (o ambos seguidos)
+% ======================================================================
+\begin{document}
+
+\input{modulo_van_eemeren_2004}
+
+% Para clonar o compilar el primer nodo de matemáticas, descomenta:
+% \clearpage
+% \input{modulo_matematicas_01}
+
+\end{document}
